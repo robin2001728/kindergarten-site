@@ -41,7 +41,7 @@ const curriculumTop = <section className="program-page-preview"><Container>
       ['语言与阅读', '倾听表达、阅读故事与日常交流。', 'green'],
       ['艺术与创造', '通过绘画、音乐和表演表达感受。', 'orange'],
       ['科学与探索', '观察、提问，在动手中发现规律。', 'pink'],
-    ].map(([name, text, color], index) => <Reveal key={name} delay={200 + index * 150}><article className={`program-preview-card card-${color}`}><BookOpenText size={28} weight="duotone" aria-hidden /><h2>{name}</h2><p>{text}</p><PlaceholderMedia label={`${name}活动环境`} ratio="aspect-[4/3]" /></article></Reveal>)}
+    ].map(([name, text, color], index) => <Reveal key={name} delay={200 + index * 150} rootMargin="-80px 0px"><article className={`program-preview-card card-${color}`}><BookOpenText size={28} weight="duotone" aria-hidden /><h2>{name}</h2><p>{text}</p><PlaceholderMedia label={`${name}活动环境`} ratio="aspect-[4/3]" /></article></Reveal>)}
   </div>
 </Container></section>
 
