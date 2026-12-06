@@ -5,6 +5,8 @@ import type { OutlinePageData } from '../content/pages'
 import { Container, Placeholder, PlaceholderMedia, Reveal } from '../components/ui'
 import { cx } from '../lib/cls'
 
+const OUTLINE_CARD_COLORS = ['bg-blue-card', 'bg-green-card', 'bg-orange-card', 'bg-pink-card', 'bg-cream']
+
 const sectionBackgrounds: Record<string, Record<string, string>> = {
   走进我们: { intro: 'bg-surface', philosophy: 'bg-cream', history: 'bg-green-card', spaces: 'bg-pink-card' },
   课程与生活: { system: 'bg-blue-card', classes: 'bg-cream', day: 'bg-green-card', menu: 'bg-blue-card', events: 'bg-orange-card' },
@@ -66,7 +68,7 @@ export function OutlinePage({ data, children, accent, topContent }: { data: Outl
               {section.items.map((item, i) => (
                 <li key={item.title}>
                   <Reveal delay={200 + (i % 4) * 150} className="h-full">
-                    <div className={cx('flex h-full flex-col gap-3 rounded-2xl p-6', item.title === '所获荣誉' ? 'honor-placeholder-card' : (si % 2 === 0 ? 'bg-cream' : 'bg-surface ring-1 ring-stone-200 ring-inset'))}>
+                    <div className={cx('flex h-full flex-col gap-3 rounded-2xl p-6', item.title === '所获荣誉' ? 'honor-placeholder-card' : OUTLINE_CARD_COLORS[i % OUTLINE_CARD_COLORS.length])}>
                       {item.media && <PlaceholderMedia label={`${item.title}照片`} className="rounded-lg" />}
                       {!item.media && <BookOpenText size={24} weight="duotone" className="text-brand-700" aria-hidden />}
                       <h3 className="title-1">
