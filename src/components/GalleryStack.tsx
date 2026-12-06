@@ -5,9 +5,9 @@ import { cx } from '../lib/cls'
 export type GalleryImage = { src: string; alt: string }
 
 const STACK_OFFSETS = [
-  { rotate: '-4deg', x: '-8px', y: '4px', z: 0 },
-  { rotate: '3deg',  x: '6px',  y: '8px', z: 1 },
-  { rotate: '-1deg', x: '0px',  y: '0px', z: 2 },
+  { rotate: '-7deg', x: '-18px', y: '10px', z: 0 },
+  { rotate: '5deg',  x: '14px',  y: '14px', z: 1 },
+  { rotate: '-1deg', x: '0px',   y: '0px',  z: 2 },
 ]
 
 function PlaceholderCard({ label, index }: { label: string; index: number }) {
