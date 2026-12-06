@@ -415,7 +415,7 @@ main .form-success, main [role="status"] { border-radius: 20px; }
 .not-found-sticker-right { right: 2%; bottom: 24%; background: #D6E59A; transform: rotate(7deg); }
 .about-cover-section, .about-cover-section .wrap, .about-cover-photo { width: 100%; max-width: 100%; overflow: hidden; box-sizing: border-box; }
 .about-cover-photo { min-width: 0; }
-.honor-placeholder-card { background: #F4F0E5 !important; }
+.honor-placeholder-card { background: #D6E59A !important; }
 .contact-next-section { background: #F4F0E5; }
 .simple-form-group { min-width: 0; border: 0; border-radius: 16px; background: #C9E0F2; padding: 16px; }
 main .simple-form-group { border-radius: 16px; background: #C9E0F2; padding: 16px; }
