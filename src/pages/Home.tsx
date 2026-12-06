@@ -14,6 +14,9 @@ import { primaryCta, site } from '../config/site'
 import { ButtonLink, Container, Placeholder } from '../components/ui'
 import { WaveDivider } from '../components/WaveDivider'
 import { useAppear } from '../hooks/useAppear'
+import { EditableText } from '../components/EditableText'
+import { EditablePhoto } from '../components/EditablePhoto'
+import { useSiteValues } from '../contexts/EditContext'
 
 function Appear({ children, className = '', delay = 0, stagger = false }: { children: ReactNode; className?: string; delay?: number; stagger?: boolean }) {
   const ref = useAppear<HTMLDivElement>(delay)
@@ -42,22 +45,29 @@ function PhotoPlaceholder({ label, className = '' }: { label: string; className?
 }
 
 function Hero() {
+  const formatHeroTitle = (value: string) => {
+    const tail = '幼儿园'
+    const end = value.endsWith(tail) ? value.length - tail.length : -1
+    if (end < 0) return value
+    const firstBreak = Math.min(8, end)
+    return <>{value.slice(0, firstBreak)}<br className="hero-mobile-break" />{value.slice(firstBreak, end)}<br /><em className="accent-word">{tail}</em></>
+  }
   return (
     <section className="home-hero" aria-labelledby="hero-title">
       <Container className="hero-content">
         <Appear className="hero-copy">
           <Eyebrow tone="pink">{site.city.replace('市', '')} · {site.district} · 招生年龄待园所提供</Eyebrow>
-          <h1 id="hero-title" className="hero-title">给孩子一个每天都<br className="hero-mobile-break" />想去的<br /><em className="accent-word">幼儿园</em></h1>
-          <p className="hero-subtitle">来园里走一走，看看教室、操场和老师们怎样陪孩子度过一天。</p>
+          <EditableText id="hero.title" htmlId="hero-title" fallback="给孩子一个每天都想去的幼儿园" as="h1" className="hero-title" format={formatHeroTitle} />
+          <EditableText id="hero.subtitle" fallback="来园里走一走，看看教室、操场和老师们怎样陪孩子度过一天。" as="p" className="hero-subtitle" />
           <div className="hero-actions">
             <ButtonLink to={primaryCta.to}><CalendarCheck size={18} weight="bold" aria-hidden />{primaryCta.label}</ButtonLink>
             <ButtonLink to="/curriculum" variant="secondary">了解课程</ButtonLink>
           </div>
         </Appear>
         <Appear delay={0.2} className="hero-frames">
-          <PhotoPlaceholder label="园所环境一角" className="hero-frame hero-frame-small hero-frame-left" />
-          <PhotoPlaceholder label="孩子日常活动环境" className="hero-frame hero-frame-main" />
-          <PhotoPlaceholder label="户外活动空间" className="hero-frame hero-frame-small hero-frame-right" />
+          <EditablePhoto id="hero.photo.left" className="hero-frame hero-frame-small hero-frame-left" fallback={<PhotoPlaceholder label="园所环境一角" className="hero-frame hero-frame-small hero-frame-left" />} />
+          <EditablePhoto id="hero.photo.main" className="hero-frame hero-frame-main" fallback={<PhotoPlaceholder label="孩子日常活动环境" className="hero-frame hero-frame-main" />} />
+          <EditablePhoto id="hero.photo.right" className="hero-frame hero-frame-small hero-frame-right" fallback={<PhotoPlaceholder label="户外活动空间" className="hero-frame hero-frame-small hero-frame-right" />} />
         </Appear>
       </Container>
       <div className="hero-marquee" aria-hidden="true">
@@ -79,6 +89,12 @@ const courses = [
 ]
 
 function CoursesSection() {
+  const courseContentIds: Record<string, string> = {
+    '健康与体能': 'courses.health.text',
+    '语言与社交': 'courses.language.text',
+    '科学与探索': 'courses.science.text',
+    '艺术与创造': 'courses.art.text',
+  }
   return (
     <section className="home-section section-cream" aria-labelledby="courses-title">
       <Container>
@@ -86,7 +102,7 @@ function CoursesSection() {
         <Appear stagger className="course-grid">
           {courses.map(({ icon: Icon, title, text, color }) => <article className={`course-card card-${color}`} key={title}>
             <span className="course-icon"><Icon size={28} weight="duotone" aria-hidden /></span>
-            <h3>{title}</h3><p>{text}</p>
+            <h3>{title}</h3><EditableText id={courseContentIds[title]} fallback={text} as="p" />
             <PhotoPlaceholder label={`${title}活动环境`} className="course-image" />
             <Link to="/curriculum" aria-label={`了解${title}`} className="round-arrow"><ArrowRight size={20} aria-hidden /></Link>
           </article>)}
@@ -104,12 +120,18 @@ const results = [
 ]
 
 function BeliefSection() {
+  const formatBeliefHeading = (value: string) => {
+    const tail = '成长自信'
+    const end = value.endsWith(tail) ? value.length - tail.length : -1
+    if (end < 0) return value
+    return <>{value.slice(0, end)}<br /><em className="accent-word">{tail}</em></>
+  }
   return (
     <section className="home-section belief-section" aria-labelledby="belief-title">
       <Container>
         <Appear className="belief-intro">
           <Eyebrow tone="orange">办园理念</Eyebrow>
-          <h2 id="belief-title">通过用心陪伴，为每个孩子建立<br /><em className="accent-word">成长自信</em></h2>
+          <EditableText id="belief.heading" htmlId="belief-title" fallback="通过用心陪伴，为每个孩子建立成长自信" as="h2" className="belief-heading" format={formatBeliefHeading} />
           <ButtonLink to="/about" variant="secondary">我们的故事 <ArrowRight size={18} aria-hidden /></ButtonLink>
         </Appear>
         <div className="belief-layout">
@@ -279,8 +301,9 @@ function AdmissionsSection() {
 }
 
 export function HomePage() {
+  const { name } = useSiteValues()
   return <>
-    <title>{`${site.name}｜长沙岳麓区幼儿园`}</title>
+    <title>{`${name}｜长沙岳麓区幼儿园`}</title>
     <Hero />
     <CoursesSection />
     <BeliefSection />

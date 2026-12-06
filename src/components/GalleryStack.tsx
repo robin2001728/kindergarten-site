@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { ImageSquare } from '@phosphor-icons/react'
 import { cx } from '../lib/cls'
+import { EditablePhoto } from './EditablePhoto'
 
 export type GalleryImage = { src: string; alt: string }
 
@@ -29,10 +30,12 @@ function PlaceholderCard({ label, colorIndex }: { label: string; colorIndex: num
 export function GalleryStack({
   images,
   placeholderLabels = ['园所环境全景', '室内环境', '户外活动场地'],
+  editableIds,
   className,
 }: {
   images?: GalleryImage[]
   placeholderLabels?: string[]
+  editableIds?: string[]
   className?: string
 }) {
   const ids = images
@@ -80,7 +83,13 @@ export function GalleryStack({
             transition={TRANSITION}
             whileTap={WHILE_TAP}
           >
-            {images ? (
+            {editableIds ? (
+              <EditablePhoto
+                id={editableIds[itemIndex]}
+                className="gallery-stack-img"
+                fallback={<PlaceholderCard label={placeholderLabels[itemIndex]} colorIndex={itemIndex} />}
+              />
+            ) : images ? (
               <img
                 src={images[itemIndex].src}
                 alt={images[itemIndex].alt}

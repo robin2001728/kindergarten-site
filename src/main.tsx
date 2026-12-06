@@ -4,6 +4,8 @@ import { createBrowserRouter, RouterProvider } from 'react-router'
 import './index.css'
 import { Layout } from './components/Layout'
 import { HomePage } from './pages/Home'
+import { AdminPage } from './pages/Admin'
+import { EditProvider } from './contexts/EditContext'
 import {
   AboutPage,
   AdmissionsPage,
@@ -23,6 +25,7 @@ import {
 } from './pages/Pages'
 
 const router = createBrowserRouter([
+  { path: '/admin', element: <AdminPage /> },
   {
     element: <Layout />,
     children: [
@@ -48,6 +51,6 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <EditProvider><RouterProvider router={router} /></EditProvider>
   </StrictMode>,
 )

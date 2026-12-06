@@ -5,6 +5,7 @@ import { site } from '../config/site'
 import { QrGroup } from './Layout'
 import { Reveal } from './ui'
 import { buttonClass, cx } from '../lib/cls'
+import { useSiteValues } from '../contexts/EditContext'
 
 export type FieldDef = {
   name: string
@@ -60,6 +61,7 @@ export function SimpleForm({
   successTitle: string
   successText: string
 }) {
+  const { phone } = useSiteValues()
   const uid = useId()
   const allFields = groups.flatMap((g) => g.fields)
   const [values, setValues] = useState<Record<string, string>>(() => Object.fromEntries(allFields.map((f) => [f.name, ''])))
@@ -152,12 +154,12 @@ export function SimpleForm({
         </p>
         <QrGroup className="sm:grid-cols-1" />
         <div className="flex flex-wrap gap-3 pt-2">
-          {site.phone && (
-            <a href={`tel:${site.phone}`} className={buttonClass('primary')}>
-              拨打 {site.phone}
+          {phone && (
+            <a href={`tel:${phone}`} className={buttonClass('primary')}>
+              拨打 {phone}
             </a>
           )}
-          <Link to="/contact" className={buttonClass(site.phone ? 'secondary' : 'primary')}>
+          <Link to="/contact" className={buttonClass(phone ? 'secondary' : 'primary')}>
             查看联系方式与二维码
           </Link>
           <Link to="/" className={buttonClass('ghost')}>

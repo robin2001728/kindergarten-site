@@ -8,11 +8,12 @@ import { OutlinePage, PageHeader } from './OutlinePage'
 import { SimpleForm, type FieldGroup } from '../components/SimpleForm'
 import { QrGroup } from '../components/Layout'
 import { ButtonLink, Container, Fact, PlaceholderMedia, Reveal } from '../components/ui'
+import { useSiteValues } from '../contexts/EditContext'
 
 const titled = (t: string) => `${t}｜${site.name}`
 
 const aboutTop = <>
-      <section className="about-cover-section"><Container><Reveal><GalleryStack placeholderLabels={['园所环境全景', '室内环境', '户外活动场地']} /></Reveal></Container></section>
+      <section className="about-cover-section"><Container><Reveal><GalleryStack placeholderLabels={['园所环境全景', '室内环境', '户外活动场地']} editableIds={['about.cover.photo.1', 'about.cover.photo.2', 'about.cover.photo.3']} /></Reveal></Container></section>
   <section className="about-stats-section"><Container className="about-stats-grid">
     {[
       ['建园年份', '建园时间'],
@@ -398,12 +399,13 @@ const messageGroups: FieldGroup[] = [
 ]
 
 export function ContactPage() {
+  const { phone, address } = useSiteValues()
   const rows = [
-    { icon: MapPin, label: '地址', node: <>{site.city}{site.district} <Fact value={site.address} label="详细地址" /></> },
+    { icon: MapPin, label: '地址', node: <>{site.city}{site.district} <Fact value={address || null} label="详细地址" /></> },
     {
       icon: Phone,
       label: '电话',
-      node: site.phone ? <a href={`tel:${site.phone}`} className="text-brand-800 underline underline-offset-2">{site.phone}</a> : <Fact value={null} label="咨询电话" />,
+      node: phone ? <a href={`tel:${phone}`} className="text-brand-800 underline underline-offset-2">{phone}</a> : <Fact value={null} label="咨询电话" />,
     },
     { icon: EnvelopeSimple, label: '邮箱', node: <Fact value={site.email} label="邮箱" /> },
     { icon: Clock, label: '接待时间', node: <Fact value={site.receptionHours} label="接待时间" /> },

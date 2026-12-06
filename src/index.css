@@ -613,3 +613,23 @@ main form fieldset { background: #C9E0F2; }
 @media (max-width: 768px) {
   .life-action-container { position: relative; z-index: 3; overflow: visible; }
 }
+
+/* ---------- 内容编辑模式 ---------- */
+.editable-text { position: relative; outline: 1px dashed transparent; outline-offset: 4px; border-radius: 4px; }
+.editable-text:hover, .editable-text:focus { outline-color: rgb(46 125 83 / 55%); }
+.editable-text:hover::after { content: '✎'; position: absolute; top: -0.65em; right: -0.8em; z-index: 5; display: grid; width: 1.45em; height: 1.45em; place-items: center; border-radius: 999px; background: #2f855a; color: #fff; font: 700 12px/1 sans-serif; }
+.editable-photo-wrap { display: contents; }
+.editable-photo-wrap img, .editable-photo-wrap .photo-placeholder { cursor: pointer; }
+.editable-photo-hint { position: fixed; right: 18px; bottom: 68px; z-index: 1000; border-radius: 999px; background: rgb(20 38 29 / 88%); padding: 7px 12px; color: white; font-size: 12px; opacity: 0; pointer-events: none; }
+.editable-photo-wrap:hover .editable-photo-hint { opacity: 1; }
+.edit-toolbar { position: fixed; right: 20px; bottom: 20px; z-index: 1100; display: flex; align-items: center; gap: 10px; border: 1px solid rgb(47 133 90 / 18%); border-radius: 999px; background: white; padding: 8px 10px 8px 14px; box-shadow: 0 8px 30px rgb(20 38 29 / 16%); color: #2f855a; font-size: 13px; font-weight: 700; }
+.edit-toolbar > span { display: flex; align-items: center; gap: 6px; }
+.edit-toolbar button { border: 0; border-radius: 999px; background: #f4f0e5; padding: 7px 12px; color: #14261d; cursor: pointer; font: inherit; }
+.admin-login { display: grid; min-height: 100vh; place-items: center; background: #f4f0e5; padding: 24px; }
+.admin-login form { display: grid; width: min(100%, 390px); gap: 18px; border-radius: 20px; background: white; padding: 32px; box-shadow: 0 14px 50px rgb(20 38 29 / 10%); }
+.admin-login h1 { margin: 0 0 4px; color: #14261d; font-size: 24px; }
+.admin-login label { display: grid; gap: 7px; color: #45564b; font-size: 14px; }
+.admin-login input { width: 100%; border: 1px solid #d6ded8; border-radius: 10px; padding: 11px 12px; color: #14261d; }
+.admin-login button { border: 0; border-radius: 999px; background: #2f855a; padding: 12px 16px; color: white; cursor: pointer; font: inherit; font-weight: 700; }
+.admin-login button:disabled { opacity: .6; cursor: wait; }
+.admin-login [role="alert"] { margin: 0; color: #b42318; font-size: 14px; }
