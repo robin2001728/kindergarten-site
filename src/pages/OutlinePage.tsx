@@ -8,7 +8,7 @@ import { cx } from '../lib/cls'
 const OUTLINE_CARD_COLORS = ['bg-blue-card', 'bg-green-card', 'bg-orange-card', 'bg-pink-card', 'bg-cream']
 
 const sectionBackgrounds: Record<string, Record<string, string>> = {
-  走进我们: { intro: 'bg-surface', philosophy: 'bg-cream', history: 'bg-green-card', spaces: 'bg-pink-card' },
+  走进我们: { intro: 'bg-cream', philosophy: 'bg-cream', history: 'bg-green-card', spaces: 'bg-pink-card' },
   课程与生活: { system: 'bg-blue-card', classes: 'bg-cream', day: 'bg-green-card', menu: 'bg-blue-card', events: 'bg-orange-card' },
   师资团队: { overview: 'bg-blue-card', leaders: 'bg-cream', staff: 'bg-green-card', growth: 'bg-orange-card' },
 }
