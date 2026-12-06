@@ -73,8 +73,8 @@ export function GalleryStack({
                 style={{ zIndex: zIdx }}
                 initial={{ x: 600, opacity: 0, rotate: rot, scale: 0.9 }}
                 animate={{ x: 0, opacity: 1, rotate: rotAdj, scale: 1 }}
-                exit={{ x: 600, opacity: 0, scale: 0.88, rotate: rot }}
-                transition={{ duration: 0.55, ease: [0.12, 0.23, 0.5, 1] }}
+                exit={{ x: 700, opacity: 0, scale: 0.88, rotate: rot, transition: { duration: 0.85, ease: [0.4, 0, 0.8, 1] } }}
+                transition={{ duration: 1.0, ease: [0.12, 0.23, 0.5, 1], opacity: { duration: 1.4, ease: 'easeIn' } }}
                 whileTap={isTop ? { x: 60, scale: 0.95, opacity: 0.7 } : undefined}
                 onClick={isTop ? advance : undefined}
                 role={isTop ? 'button' : undefined}
