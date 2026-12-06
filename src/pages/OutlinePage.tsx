@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
-import { ArrowLeft, BookOpenText } from '@phosphor-icons/react'
+import { ArrowLeft } from '@phosphor-icons/react'
 import type { OutlinePageData } from '../content/pages'
 import { Container, Placeholder, PlaceholderMedia, Reveal } from '../components/ui'
 import { cx } from '../lib/cls'
@@ -70,7 +70,7 @@ export function OutlinePage({ data, children, accent, topContent }: { data: Outl
                   <Reveal delay={200 + (i % 4) * 150} className="h-full">
                     <div className={cx('flex h-full flex-col gap-3 rounded-2xl p-6', item.title === '所获荣誉' ? 'honor-placeholder-card' : OUTLINE_CARD_COLORS[i % OUTLINE_CARD_COLORS.length])}>
                       {item.media && <PlaceholderMedia label={`${item.title}照片`} className="rounded-lg" />}
-                      {!item.media && <BookOpenText size={24} weight="duotone" className="text-brand-700" aria-hidden />}
+                      {!item.media && <span className="step-badge outline-card-badge">{String(i + 1).padStart(2, '0')}</span>}
                       <h3 className="title-1">
                         {data.metaTitle === '课程与生活' && section.id === 'system' && item.title !== '特色课程' ? (
                           <Link to={`/curriculum/${({ 健康: 'health', 语言: 'language', 社会: 'social', 科学: 'science', 艺术: 'art' } as Record<string, string>)[item.title]}`} className="hover:text-brand-800">{item.title}</Link>
