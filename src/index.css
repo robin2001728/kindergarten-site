@@ -360,7 +360,7 @@ main .form-success, main [role="status"] { border-radius: 20px; }
 .cta-wave { position: absolute; right: 0; bottom: 0; left: 0; height: 52px; }
 
 /* Interior pages */
-.about-cover-section { padding: 12px 0 32px; }
+.about-cover-section { padding: 48px 0 32px; }
 .gallery-stack-root { position: relative; width: 100%; height: clamp(200px, 28vw, 360px); margin: 0 auto; max-width: 580px; padding: 20px 32px 28px; box-sizing: content-box; }
 .gallery-stack-card { position: absolute; inset: 20px 32px 28px; border-radius: 20px; overflow: hidden; transition: transform 0.35s cubic-bezier(0.44, 0, 0.56, 1), box-shadow 0.35s ease; box-shadow: 0 6px 24px rgb(20 38 29 / 14%); }
 .gallery-stack-card:last-child { box-shadow: 0 10px 36px rgb(20 38 29 / 20%); }
