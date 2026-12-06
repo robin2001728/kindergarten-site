@@ -100,7 +100,8 @@ const courses = [
   { icon: Palette, title: '艺术与创造', text: '通过绘画、音乐和表演表达感受；特色课程待园所提供。', color: 'orange' },
 ]
 
-function CoursesSection() {
+export function CoursesSection({ heading = '探索 课程', healthDescription = courses[0].text, languageDescription = courses[1].text, scienceDescription = courses[2].text, artDescription = courses[3].text }: { heading?: string; healthDescription?: string; languageDescription?: string; scienceDescription?: string; artDescription?: string } = {}) {
+  const courseDescriptions: Record<string, string> = { '健康与体能': healthDescription, '语言与社交': languageDescription, '科学与探索': scienceDescription, '艺术与创造': artDescription }
   const courseContentIds: Record<string, string> = {
     '健康与体能': 'courses.health.text',
     '语言与社交': 'courses.language.text',
@@ -110,11 +111,11 @@ function CoursesSection() {
   return (
     <section className="home-section section-cream" aria-labelledby="courses-title">
       <Container>
-        <Appear><SectionTitle eyebrow="课程领域" tone="green" title={<>探索 <em className="accent-word">课程</em></>} action={<ButtonLink to="/curriculum" variant="secondary" className="section-action">全部课程 <ArrowRight size={17} aria-hidden /></ButtonLink>} /></Appear>
+        <Appear><SectionTitle eyebrow="课程领域" tone="green" title={heading === '探索 课程' ? <>探索 <em className="accent-word">课程</em></> : heading} action={<ButtonLink to="/curriculum" variant="secondary" className="section-action">全部课程 <ArrowRight size={17} aria-hidden /></ButtonLink>} /></Appear>
         <Appear stagger className="course-grid">
           {courses.map(({ icon: Icon, title, text, color }) => <article className={`course-card card-${color}`} key={title}>
             <span className="course-icon"><Icon size={28} weight="duotone" aria-hidden /></span>
-            <h3>{title}</h3><EditableText id={courseContentIds[title]} fallback={text} as="p" />
+            <h3>{title}</h3><EditableText id={courseContentIds[title]} fallback={courseDescriptions[title] ?? text} as="p" />
             <PhotoPlaceholder label={`${title}活动环境`} className="course-image" />
             <Link to="/curriculum" aria-label={`了解${title}`} className="round-arrow"><ArrowRight size={20} aria-hidden /></Link>
           </article>)}
@@ -131,7 +132,7 @@ const results = [
   ['家长评价与评分', '家长真实反馈'],
 ]
 
-function BeliefSection() {
+export function BeliefSection({ heading = '通过用心陪伴，为每个孩子建立成长自信', photo = '' }: { heading?: string; photo?: string } = {}) {
   const formatBeliefHeading = (value: string) => {
     const tail = '成长自信'
     const end = value.endsWith(tail) ? value.length - tail.length : -1
@@ -143,7 +144,7 @@ function BeliefSection() {
       <Container>
         <Appear className="belief-intro">
           <Eyebrow tone="orange">办园理念</Eyebrow>
-          <EditableText id="belief.heading" htmlId="belief-title" fallback="通过用心陪伴，为每个孩子建立成长自信" as="h2" className="belief-heading" format={formatBeliefHeading} />
+          <EditableText id="belief.heading" htmlId="belief-title" fallback={heading} as="h2" className="belief-heading" format={formatBeliefHeading} />
           <ButtonLink to="/about" variant="secondary">我们的故事 <ArrowRight size={18} aria-hidden /></ButtonLink>
         </Appear>
         <div className="belief-layout">
@@ -153,7 +154,7 @@ function BeliefSection() {
               {results.map(([metric, label]) => <div className="belief-stat" key={label}><strong><Placeholder label={metric} /></strong><span>{label}</span></div>)}
             </div>
           </Appear>
-          <Appear delay={0.2}><PhotoPlaceholder label="园所空间与日常环境" className="belief-photo" /></Appear>
+          <Appear delay={0.2}>{photo ? <img src={photo} alt="园所空间与日常环境" className="belief-photo" /> : <PhotoPlaceholder label="园所空间与日常环境" className="belief-photo" />}</Appear>
         </div>
       </Container>
       <WaveDivider topColor="#F4F0E5" bottomColor="#F4F0E5" />
@@ -168,16 +169,16 @@ const steps = [
 ]
 const features = ['日常陪伴', '小组互动', '家园沟通', '户外探索']
 
-function ProcessSection() {
+export function ProcessSection({ heading = '我们 怎么做', description = '从第一次来园了解，到熟悉环境开启新生活，具体流程以园所当年招生安排为准。', photo = '' }: { heading?: string; description?: string; photo?: string } = {}) {
   return (
     <section className="home-section process-section" aria-labelledby="process-title">
       <Container>
         <div className="process-layout">
           <Appear className="process-intro">
             <Eyebrow tone="pink">入园流程</Eyebrow>
-            <h2 id="process-title" className="display-title">我们 <em className="accent-word">怎么做</em></h2>
-            <p>从第一次来园了解，到熟悉环境开启新生活，具体流程以园所当年招生安排为准。</p>
-            <PhotoPlaceholder label="家长参观园所环境" className="process-photo" />
+            <h2 id="process-title" className="display-title">{heading === '我们 怎么做' ? <>我们 <em className="accent-word">怎么做</em></> : heading}</h2>
+            <p>{description}</p>
+            {photo ? <img src={photo} alt="家长参观园所环境" className="process-photo" /> : <PhotoPlaceholder label="家长参观园所环境" className="process-photo" />}
           </Appear>
           <Appear stagger className="step-list">
             {steps.map((step, index) => <article className="step-card" key={step.title}>
@@ -198,14 +199,14 @@ function ProcessSection() {
 const teachers = ['园长 / 管理团队', '主班教师', '配班教师', '保育教师']
 const teacherColors = ['mentor-primary', 'card-green', 'card-pink', 'card-orange']
 
-function TeachersSection() {
+export function TeachersSection({ heading = '认识我们的老师们', description = '教师姓名、岗位、资质与介绍待园所提供；照片在取得本人授权后展示。', photo = '' }: { heading?: string; description?: string; photo?: string } = {}) {
   return (
     <section className="home-section mentors-section" aria-labelledby="teachers-title">
       <Container>
-        <Appear className="center-heading"><Eyebrow tone="orange">师资团队</Eyebrow><h2 id="teachers-title" className="display-title">认识我们的 <em className="accent-word">老师们</em></h2><p>教师姓名、岗位、资质与介绍待园所提供；照片在取得本人授权后展示。</p></Appear>
+        <Appear className="center-heading"><Eyebrow tone="orange">师资团队</Eyebrow><h2 id="teachers-title" className="display-title">{heading === '认识我们的老师们' ? <>认识我们的 <em className="accent-word">老师们</em></> : heading}</h2><p>{description}</p></Appear>
         <Appear stagger className="mentor-grid">
           {teachers.map((role, index) => <article key={role} className={`mentor-card ${teacherColors[index]}`}>
-            <PhotoPlaceholder label={`${role}照片`} className="mentor-photo" />
+            {photo && index === 0 ? <img src={photo} alt={`${role}照片`} className="mentor-photo" /> : <PhotoPlaceholder label={`${role}照片`} className="mentor-photo" />}
             <h3><Placeholder label={`${role}姓名`} /></h3>
             <p><Placeholder label={`${role}岗位与一句话介绍`} /></p>
             {index === 0 && <Link to="/teachers" className="mentor-link">了解详情 <ArrowRight size={16} aria-hidden /></Link>}
@@ -225,13 +226,13 @@ const classes = [
   ['大班', 'orange', '大班年龄范围、班额与课程安排待园所提供。'],
 ]
 
-function ClassSection() {
+export function ClassSection({ heading = '从孩子现在所在出发', description = '每个年龄阶段都有不同的生活与学习需要。招生年龄、班级设置和培养重点待园所提供。' }: { heading?: string; description?: string } = {}) {
   return (
     <section className="home-section class-section" aria-labelledby="class-title">
       <Container>
         <div className="class-heading">
-          <div><Eyebrow tone="green">年龄班</Eyebrow><h2 id="class-title" className="display-title">从孩子 <em className="accent-word">现在</em><br /><em className="accent-word">所在</em> 出发</h2></div>
-          <p>每个年龄阶段都有不同的生活与学习需要。招生年龄、班级设置和培养重点待园所提供。</p>
+          <div><Eyebrow tone="green">年龄班</Eyebrow><h2 id="class-title" className="display-title">{heading === '从孩子现在所在出发' ? <>从孩子 <em className="accent-word">现在</em><br /><em className="accent-word">所在</em> 出发</> : heading}</h2></div>
+          <p>{description}</p>
         </div>
         <Appear stagger className="class-grid">
           {classes.map(([name, color, text]) => <Link to="/curriculum#classes" className="class-card" key={name}>
@@ -245,16 +246,16 @@ function ClassSection() {
   )
 }
 
-function LifeSection() {
+export function LifeSection({ heading = '在适合孩子 成长的地方', description = '在游戏、生活与户外活动中探索。每日安排与环境照片待园所提供。', photo = '' }: { heading?: string; description?: string; photo?: string } = {}) {
   const moments = ['晨间活动', '区域探究', '户外运动', '午餐与午休']
   return (
     <section className="home-section life-section" aria-labelledby="life-title">
       <Container className="life-layout">
-        <Appear><PhotoPlaceholder label="园内生活与活动环境" className="life-photo" /></Appear>
+        <Appear>{photo ? <img src={photo} alt="园内生活与活动环境" className="life-photo" /> : <PhotoPlaceholder label="园内生活与活动环境" className="life-photo" />}</Appear>
         <Appear className="life-copy life-action-container">
           <Eyebrow tone="pink">园内生活</Eyebrow>
-          <h2 id="life-title" className="display-title">在适合孩子 <em className="accent-word">成长的地方</em></h2>
-          <p>在游戏、生活与户外活动中探索。每日安排与环境照片待园所提供。</p>
+          <h2 id="life-title" className="display-title">{heading === '在适合孩子 成长的地方' ? <>在适合孩子 <em className="accent-word">成长的地方</em></> : heading}</h2>
+          <p>{description}</p>
           <div className="life-tags">{moments.map((moment) => <span key={moment}>{moment}</span>)}</div>
           <ButtonLink to="/curriculum#day">查看一日作息 <ArrowRight size={18} aria-hidden /></ButtonLink>
         </Appear>
@@ -264,11 +265,11 @@ function LifeSection() {
   )
 }
 
-function ReviewsSection() {
+export function ReviewsSection({ heading = '家长们 怎么说', description = '评价内容将在取得家长同意并收到真实反馈后发布。' }: { heading?: string; description?: string } = {}) {
   return (
     <section className="home-section reviews-section" aria-labelledby="reviews-title">
       <Container>
-        <Appear className="center-heading"><Eyebrow tone="blue">家长评价</Eyebrow><h2 id="reviews-title" className="display-title">家长们 <em className="accent-word">怎么说</em></h2><p>评价内容将在取得家长同意并收到真实反馈后发布。</p></Appear>
+        <Appear className="center-heading"><Eyebrow tone="blue">家长评价</Eyebrow><h2 id="reviews-title" className="display-title">{heading === '家长们 怎么说' ? <>家长们 <em className="accent-word">怎么说</em></> : heading}</h2><p>{description}</p></Appear>
         <Appear stagger className="review-grid">
           {['blue', 'pink', 'orange'].map((color) => <article className={`review-card card-${color}`} key={color}>
             <span className="review-stars" aria-label="评分待园所提供">★★★★★</span>
@@ -285,27 +286,27 @@ function ReviewsSection() {
 }
 
 const faqItems = [
-  ['园所招收多大年龄的孩子？', '招生年龄范围与班级设置待园所提供。'],
-  ['怎样预约参观？', '可在线提交预约，具体时间由老师与您确认。'],
-  ['报名需要准备哪些资料？', '报名资料清单待园所提供。'],
-  ['如何咨询课程和招生安排？', '可通过电话、在线留言或二维码联系园所。'],
+  { question: '园所招收多大年龄的孩子？', answer: '招生年龄范围与班级设置待园所提供。' },
+  { question: '怎样预约参观？', answer: '可在线提交预约，具体时间由老师与您确认。' },
+  { question: '报名需要准备哪些资料？', answer: '报名资料清单待园所提供。' },
+  { question: '如何咨询课程和招生安排？', answer: '可通过电话、在线留言或二维码联系园所。' },
 ]
 
-function FaqSection() {
+export function FaqSection({ heading = '家长关心的问题', description = '更多信息可以在参观时向老师了解。', items = faqItems }: { heading?: string; description?: string; items?: { question: string; answer: string }[] } = {}) {
   return <section className="home-section faq-section" aria-labelledby="faq-title"><Container className="faq-layout">
-    <Appear><Eyebrow tone="orange">常见问题</Eyebrow><h2 id="faq-title" className="display-title">家长关心的 <em className="accent-word">问题</em></h2><p>更多信息可以在参观时向老师了解。</p><Link to="/contact" className="text-link">联系园所 <ArrowRight size={18} aria-hidden /></Link></Appear>
-    <Appear stagger className="faq-list">{faqItems.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</Appear>
+    <Appear><Eyebrow tone="orange">常见问题</Eyebrow><h2 id="faq-title" className="display-title">{heading === '家长关心的问题' ? <>家长关心的 <em className="accent-word">问题</em></> : heading}</h2><p>{description}</p><Link to="/contact" className="text-link">联系园所 <ArrowRight size={18} aria-hidden /></Link></Appear>
+    <Appear stagger className="faq-list">{items.map(({ question, answer }) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</Appear>
     </Container><WaveDivider topColor="#F4F0E5" bottomColor="#14261D" /></section>
 }
 
-function AdmissionsSection() {
+export function AdmissionsSection({ heading = '带孩子来园 看一看', description = '预约来园参观，看看教室和活动空间，与老师当面交流。', ageRange = '招生年龄范围', classInfo = '班级名额', admissionsDate = '报名时间' }: { heading?: string; description?: string; ageRange?: string; classInfo?: string; admissionsDate?: string } = {}) {
   return <section className="home-section admissions-cta" aria-labelledby="admissions-title">
     <div className="cta-color-field" aria-hidden><span /><span /><span /></div>
     <Container className="cta-content"><Appear>
       <Eyebrow tone="white">招生入园 · 具体安排待园所提供</Eyebrow>
-      <h2 id="admissions-title">带孩子来园 <em className="accent-word">看一看</em></h2>
-      <p>预约来园参观，看看教室和活动空间，与老师当面交流。</p>
-      <div className="cta-fact-chips">{['招生年龄范围', '班级名额', '报名时间'].map((label) => <span key={label}>{label}<Placeholder label={label} /></span>)}</div>
+      <h2 id="admissions-title">{heading === '带孩子来园 看一看' ? <>带孩子来园 <em className="accent-word">看一看</em></> : heading}</h2>
+      <p>{description}</p>
+      <div className="cta-fact-chips">{[ageRange, classInfo, admissionsDate].map((label) => <span key={label}>{label}<Placeholder label={label} /></span>)}</div>
       <div className="hero-actions"><ButtonLink to={primaryCta.to}>{primaryCta.label}</ButtonLink><ButtonLink to="/admissions/apply" variant="secondary" className="cta-secondary">在线报名</ButtonLink></div>
     </Appear></Container>
     <WaveDivider topColor="#14261D" bottomColor="#14261D" className="cta-wave" />
