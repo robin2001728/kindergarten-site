@@ -411,7 +411,7 @@ main .form-success, main [role="status"] { border-radius: 20px; }
 .about-cover-section, .about-cover-section .wrap, .about-cover-photo { width: 100%; max-width: 100%; overflow: hidden; box-sizing: border-box; }
 .about-cover-photo { min-width: 0; }
 .honor-placeholder-card { background: #F4F0E5 !important; }
-.contact-next-section { background: #D6E59A; }
+.contact-next-section { background: #F4F0E5; }
 .simple-form-group { min-width: 0; border: 0; border-radius: 16px; background: #C9E0F2; padding: 16px; }
 main .simple-form-group { border-radius: 16px; background: #C9E0F2; padding: 16px; }
 main .simple-form-group fieldset { border-radius: 0; background: transparent; padding: 0; }

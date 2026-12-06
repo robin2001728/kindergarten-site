@@ -462,7 +462,7 @@ function LegalPage({ title, points }: { title: string; points: string[] }) {
       <title>{titled(title)}</title>
       <PageHeader eyebrow="说明" title={title} description="正式文本待园所确认后发布，以下为将要涵盖的内容。" />
       <Container className="max-w-3xl pb-16 md:pb-24">
-        <Reveal><ul className="flex flex-col gap-3 rounded-2xl bg-blue-card p-6 ring-1 ring-stone-200 ring-inset">
+        <Reveal><ul className="flex flex-col gap-3 rounded-2xl bg-cream p-6 ring-1 ring-stone-200 ring-inset">
           {points.map((p) => (
             <li key={p} className="body-3 text-stone-700">
               {p}
