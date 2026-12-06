@@ -44,7 +44,19 @@ function PhotoPlaceholder({ label, className = '' }: { label: string; className?
   return <div role="img" aria-label={`${label}，待园所提供`} className={`photo-placeholder ${className}`}><span className="photo-placeholder-icon" aria-hidden>✳</span><span>{label}</span><small>待园所提供 · 环境照片</small></div>
 }
 
-function Hero() {
+export function HeroSection({
+  title = '给孩子一个每天都想去的幼儿园',
+  subtitle = '来园里走一走，看看教室、操场和老师们怎样陪孩子度过一天。',
+  photoMain = '',
+  photoLeft = '',
+  photoRight = '',
+}: {
+  title?: string
+  subtitle?: string
+  photoMain?: string
+  photoLeft?: string
+  photoRight?: string
+} = {}) {
   const formatHeroTitle = (value: string) => {
     const tail = '幼儿园'
     const end = value.endsWith(tail) ? value.length - tail.length : -1
@@ -57,17 +69,17 @@ function Hero() {
       <Container className="hero-content">
         <Appear className="hero-copy">
           <Eyebrow tone="pink">{site.city.replace('市', '')} · {site.district} · 招生年龄待园所提供</Eyebrow>
-          <EditableText id="hero.title" htmlId="hero-title" fallback="给孩子一个每天都想去的幼儿园" as="h1" className="hero-title" format={formatHeroTitle} />
-          <EditableText id="hero.subtitle" fallback="来园里走一走，看看教室、操场和老师们怎样陪孩子度过一天。" as="p" className="hero-subtitle" />
+          <EditableText id="hero.title" htmlId="hero-title" fallback={title} as="h1" className="hero-title" format={formatHeroTitle} />
+          <EditableText id="hero.subtitle" fallback={subtitle} as="p" className="hero-subtitle" />
           <div className="hero-actions">
             <ButtonLink to={primaryCta.to}><CalendarCheck size={18} weight="bold" aria-hidden />{primaryCta.label}</ButtonLink>
             <ButtonLink to="/curriculum" variant="secondary">了解课程</ButtonLink>
           </div>
         </Appear>
         <Appear delay={0.2} className="hero-frames">
-          <EditablePhoto id="hero.photo.left" className="hero-frame hero-frame-small hero-frame-left" fallback={<PhotoPlaceholder label="园所环境一角" className="hero-frame hero-frame-small hero-frame-left" />} />
-          <EditablePhoto id="hero.photo.main" className="hero-frame hero-frame-main" fallback={<PhotoPlaceholder label="孩子日常活动环境" className="hero-frame hero-frame-main" />} />
-          <EditablePhoto id="hero.photo.right" className="hero-frame hero-frame-small hero-frame-right" fallback={<PhotoPlaceholder label="户外活动空间" className="hero-frame hero-frame-small hero-frame-right" />} />
+          <EditablePhoto id="hero.photo.left" className="hero-frame hero-frame-small hero-frame-left" fallback={photoLeft ? <img src={photoLeft} alt="园所环境一角" className="hero-frame hero-frame-small hero-frame-left" /> : <PhotoPlaceholder label="园所环境一角" className="hero-frame hero-frame-small hero-frame-left" />} />
+          <EditablePhoto id="hero.photo.main" className="hero-frame hero-frame-main" fallback={photoMain ? <img src={photoMain} alt="孩子日常活动环境" className="hero-frame hero-frame-main" /> : <PhotoPlaceholder label="孩子日常活动环境" className="hero-frame hero-frame-main" />} />
+          <EditablePhoto id="hero.photo.right" className="hero-frame hero-frame-small hero-frame-right" fallback={photoRight ? <img src={photoRight} alt="户外活动空间" className="hero-frame hero-frame-small hero-frame-right" /> : <PhotoPlaceholder label="户外活动空间" className="hero-frame hero-frame-small hero-frame-right" />} />
         </Appear>
       </Container>
       <div className="hero-marquee" aria-hidden="true">
@@ -304,7 +316,7 @@ export function HomePage() {
   const { name } = useSiteValues()
   return <>
     <title>{`${name}｜长沙岳麓区幼儿园`}</title>
-    <Hero />
+    <HeroSection />
     <CoursesSection />
     <BeliefSection />
     <ProcessSection />
