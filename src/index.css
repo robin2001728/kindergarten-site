@@ -370,12 +370,10 @@ main .form-success, main [role="status"] { border-radius: 20px; }
 .about-method-section { padding: 70px 0; background: #F4F0E5; }
 .about-method-heading { max-width: 680px; margin: 0 auto 36px; text-align: center; }
 .about-method-heading h2 { margin: 18px 0 10px; }
-.about-method-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
-.about-method-card { min-height: 275px; padding: 24px; border-radius: 20px; box-shadow: 0 3px 0 rgb(20 38 29 / 25%); }
-.about-method-card .step-badge { background: #FFFFFF; }
-.about-method-card:nth-child(1) { transform: rotate(-2deg); }
-.about-method-card:nth-child(3) { transform: rotate(2deg); }
-.about-method-card h3 { margin-top: 54px; font-size: 19px; }
+.about-method-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.about-method-card { min-height: 190px; padding: 24px; border-radius: 20px; box-shadow: 0 4px 0 rgb(20 38 29 / 18%); }
+.about-method-card .step-badge { background: #FFFFFF; box-shadow: 2px 3px 0 rgb(20 38 29 / 15%); }
+.about-method-card h3 { margin-top: 20px; font-size: 20px; }
 .about-method-card p { color: #45564B; font-size: 14px; line-height: 1.55; }
 .program-page-preview { padding: 10px 0 64px; }
 .program-preview-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
@@ -444,9 +442,6 @@ main form fieldset { background: #C9E0F2; }
   .about-stats-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 11px; }
   .about-stat-card { min-height: 120px; padding: 15px; }
   .about-method-section { padding: 50px 0; }
-  .about-method-grid { grid-template-columns: 1fr; gap: 13px; }
-  .about-method-card { min-height: 190px; padding: 20px; }
-  .about-method-card h3 { margin-top: 25px; }
   .program-page-preview { padding-bottom: 40px; }
   .program-preview-grid { grid-template-columns: 1fr; gap: 12px; }
   .program-preview-card { grid-template-columns: minmax(0,1fr) 36%; gap: 7px 12px; padding: 15px; }
