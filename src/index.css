@@ -125,6 +125,37 @@ a[class*="rounded-[100px]"], button[class*="rounded-[100px]"] { border-radius: 1
 
 /* Main navigation and footer */
 .site-nav { position: fixed; z-index: 50; inset: 0 0 auto; padding: 0 24px; transition: background-color .2s ease, box-shadow .2s ease; }
+.builder-editor-active { padding-bottom: 0 !important; }
+.builder-editor-active .site-nav,
+.builder-editor-active .mobile-menu,
+.builder-editor-active .global-cta,
+.builder-editor-active .site-footer,
+.builder-editor-active .mobile-action-bar,
+.builder-editor-active .skip-link { display: none !important; }
+.builder-editor-active #main { background: transparent; }
+.builder-editor-canvas {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 60vh;
+  padding: 76px 20px 24px;
+  background: rgb(255 255 255 / 68%);
+  outline: 2px dashed rgb(20 38 29 / 24%);
+  outline-offset: -2px;
+}
+.builder-editor-canvas::before {
+  position: absolute;
+  z-index: 0;
+  top: 88px;
+  right: 0;
+  left: 0;
+  color: rgb(20 38 29 / 50%);
+  content: "Drop a Builder component here or use + Add Block";
+  font-size: 14px;
+  pointer-events: none;
+  text-align: center;
+}
+.builder-editor-canvas > * { position: relative; z-index: 1; min-height: calc(60vh - 100px); }
+.builder-editor-canvas [builder-type="blocks"] { min-height: calc(60vh - 100px); }
 .site-nav.is-scrolled { border-bottom: 1px solid rgb(20 38 29 / 8%); background: #F4F0E5; box-shadow: 0 5px 20px rgb(20 38 29 / 5%); }
 .nav-inner { display: flex; width: min(100%, 1200px); height: 76px; align-items: center; justify-content: space-between; gap: 28px; margin-inline: auto; }
 .brand-lockup { display: inline-flex; min-width: max-content; align-items: center; gap: 10px; color: var(--color-ink); font-size: 16px; font-weight: 800; text-decoration: none; }

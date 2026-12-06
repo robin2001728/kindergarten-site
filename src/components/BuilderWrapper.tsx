@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { BuilderComponent, useIsPreviewing } from '@builder.io/react'
 import { useLocation } from 'react-router'
 import { BUILDER_MODEL } from '../builder-registry'
@@ -9,7 +9,12 @@ export function BuilderWrapper({ children }: { children: ReactNode }) {
   const content = useBuilderContent(pathname)
   const isPreviewing = useIsPreviewing()
 
-  if (content) return <BuilderComponent model={BUILDER_MODEL} content={content as never} />
-  if (isPreviewing) return <BuilderComponent model={BUILDER_MODEL} />
+  useEffect(() => {
+    document.body.classList.toggle('builder-editor-active', isPreviewing)
+    return () => document.body.classList.remove('builder-editor-active')
+  }, [isPreviewing])
+
+  if (content) return <div className={isPreviewing ? 'builder-editor-canvas' : undefined}><BuilderComponent model={BUILDER_MODEL} content={content as never} /></div>
+  if (isPreviewing) return <div className="builder-editor-canvas"><BuilderComponent model={BUILDER_MODEL} /></div>
   return <>{children}</>
 }
