@@ -9,7 +9,7 @@ const BG_COLORS = ['#E0D5C5', '#D6E59A', '#C9E0F2', '#F9D8C0', '#F6D7E8']
 // Fixed rotation per card — stays with the card regardless of stack position
 const CARD_ROTATIONS = [0, -3, 6, -3, 0, 6, -3, 0]
 
-const TRANSITION = { delay: 0, duration: 0.55, ease: [0.12, 0.23, 0.5, 1] as const, type: 'tween' as const }
+const TRANSITION = { delay: 0, duration: 1.0, ease: [0.12, 0.23, 0.5, 1] as const, type: 'tween' as const }
 // whileTap applied to every card — the whole stack flies on press
 const WHILE_TAP = { opacity: 0.7, rotate: 0, scale: 0.9, x: 1000, transition: TRANSITION }
 
