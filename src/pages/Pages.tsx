@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router'
 import { CalendarCheck, ClipboardText, MapPin, Phone, EnvelopeSimple, Clock, BookOpenText, ArrowRight, CheckCircle, UsersFour } from '@phosphor-icons/react'
 import { pages } from '../content/pages'
 import { primaryCta, site } from '../config/site'
+import { GalleryStack } from '../components/GalleryStack'
 import { OutlinePage, PageHeader } from './OutlinePage'
 import { SimpleForm, type FieldGroup } from '../components/SimpleForm'
 import { QrGroup } from '../components/Layout'
@@ -11,7 +12,7 @@ import { ButtonLink, Container, Fact, PlaceholderMedia, Reveal } from '../compon
 const titled = (t: string) => `${t}｜${site.name}`
 
 const aboutTop = <>
-      <section className="about-cover-section"><Container><Reveal><PlaceholderMedia label="园所环境全景" ratio="aspect-[16/7]" className="about-cover-photo" /></Reveal></Container></section>
+      <section className="about-cover-section"><Container><Reveal><GalleryStack placeholderLabels={['园所环境全景', '室内环境', '户外活动场地']} /></Reveal></Container></section>
   <section className="about-stats-section"><Container className="about-stats-grid">
     {[
       ['建园年份', '建园时间'],
