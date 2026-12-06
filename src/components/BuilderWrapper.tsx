@@ -14,7 +14,7 @@ export function BuilderWrapper({ children }: { children: ReactNode }) {
     return () => document.body.classList.remove('builder-editor-active')
   }, [isPreviewing])
 
-  if (content) return <div className={isPreviewing ? 'builder-editor-canvas' : undefined}><BuilderComponent model={BUILDER_MODEL} content={content as never} /></div>
-  if (isPreviewing) return <div className="builder-editor-canvas"><BuilderComponent model={BUILDER_MODEL} /></div>
+  if (content) return <div className={isPreviewing ? 'builder-editor-canvas' : undefined}><BuilderComponent model={BUILDER_MODEL} url={pathname} content={content as never} /></div>
+  if (isPreviewing) return <div className="builder-editor-canvas"><BuilderComponent model={BUILDER_MODEL} url={pathname} /></div>
   return <>{children}</>
 }
