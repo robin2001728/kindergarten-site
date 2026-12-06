@@ -61,7 +61,7 @@ export function OutlinePage({ data, children, accent, topContent }: { data: Outl
             <ul className={cx('grid gap-4 sm:grid-cols-2', section.cols === 3 && 'lg:grid-cols-3')}>
               {section.items.map((item, i) => (
                 <li key={item.title}>
-                  <Reveal delay={200 + (i % 4) * 150} className="h-full">
+                  <Reveal delay={200 + i * 150} className="h-full">
                     <div className={cx('flex h-full flex-col gap-3 rounded-2xl p-6', item.title === '所获荣誉' ? 'honor-placeholder-card' : OUTLINE_CARD_COLORS[i % OUTLINE_CARD_COLORS.length])}>
                       {item.media && <PlaceholderMedia label={`${item.title}照片`} className="rounded-lg" />}
                       {!item.media && <span className="step-badge outline-card-badge">{String(i + 1).padStart(2, '0')}</span>}
