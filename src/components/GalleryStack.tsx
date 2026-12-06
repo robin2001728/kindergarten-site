@@ -6,30 +6,10 @@ import { cx } from '../lib/cls'
 export type GalleryImage = { src: string; alt: string }
 
 const BG_COLORS = ['#E0D5C5', '#D6E59A', '#C9E0F2', '#F9D8C0', '#F6D7E8']
+// Fixed rotation per card slot — same card always has same rotation
+const ROTATIONS = [0, -3, 6, -3, 0, 6, -3, 0]
 
-// Per stack position (0 = bottom, last = top): visual style
-const POSITION_STYLES = [
-  { rotate: -7, x: -24, y: 10, opacity: 0.45, scale: 0.92 },
-  { rotate:  5, x:  18, y: 14, opacity: 0.65, scale: 0.96 },
-  { rotate:  0, x:   0, y:  0, opacity: 1,    scale: 1    },
-]
-
-function getPositionStyle(pos: number, total: number) {
-  if (total <= 3) return POSITION_STYLES[pos] ?? POSITION_STYLES[0]
-  // interpolate for larger stacks
-  const ratio = pos / (total - 1)
-  const lo = POSITION_STYLES[0], hi = POSITION_STYLES[2]
-  return {
-    rotate:  lo.rotate  + (hi.rotate  - lo.rotate)  * ratio,
-    x:       lo.x       + (hi.x       - lo.x)       * ratio,
-    y:       lo.y       + (hi.y       - lo.y)       * ratio,
-    opacity: lo.opacity + (hi.opacity - lo.opacity) * ratio,
-    scale:   lo.scale   + (hi.scale   - lo.scale)   * ratio,
-  }
-}
-
-const TRANSITION = { duration: 1.5, ease: [0.12, 0.23, 0.5, 1] as const }
-const WHILE_TAP   = { x: 1000, scale: 0.9, opacity: 0.7, transition: TRANSITION }
+const TRANSITION = { duration: 0.55, ease: [0.12, 0.23, 0.5, 1] as const }
 
 function PlaceholderCard({ label, colorIndex }: { label: string; colorIndex: number }) {
   return (
@@ -45,11 +25,11 @@ function PlaceholderCard({ label, colorIndex }: { label: string; colorIndex: num
 }
 
 /**
- * Replicates the Framer Gallery Stack component:
- * - All cards always in DOM, never mount/unmount
- * - layoutId FLIP handles position transitions
- * - whileTap flies the top card to x:1000, then layout animation brings it to the back
- * - Back cards are dimmed via opacity
+ * Replicates Framer Gallery Stack exactly:
+ * - All cards always in DOM at same absolute position
+ * - z-index cycles on tap (no mount/unmount)
+ * - whileTap flies top card to x:1000; on release variant changes and it springs back
+ * - Bottom card gets opacity:0.6 as the "just placed" dimming effect
  */
 export function GalleryStack({
   images,
@@ -64,8 +44,9 @@ export function GalleryStack({
     ? images.map((_, i) => `img-${i}`)
     : placeholderLabels.map((_, i) => `ph-${i}`)
 
-  // order[0] = bottom card id, order[last] = top card id
+  // order[0] = bottom, order[last] = top
   const [order, setOrder] = useState([...ids])
+  const count = order.length
 
   function advance() {
     setOrder((prev) => {
@@ -76,44 +57,33 @@ export function GalleryStack({
     })
   }
 
-  const count = order.length
-
   return (
     <LayoutGroup>
-      <div
-        className={cx('gallery-stack-root', className)}
-        role="region"
-        aria-label="图片展示"
-      >
+      <div className={cx('gallery-stack-root', className)} role="region" aria-label="图片展示">
         {order.map((id, stackPos) => {
           const isTop = stackPos === count - 1
+          const isBottom = stackPos === 0
           const itemIndex = ids.indexOf(id)
-          const ps = getPositionStyle(stackPos, count)
+          const rot = ROTATIONS[itemIndex % ROTATIONS.length]
 
           return (
             <motion.div
               key={id}
-              layoutId={id}
               className="gallery-stack-card"
               style={{ zIndex: stackPos + 1 }}
               animate={{
-                rotate:  ps.rotate,
-                x:       ps.x,
-                y:       ps.y,
-                opacity: ps.opacity,
-                scale:   ps.scale,
+                rotate: rot,
+                opacity: isBottom ? 0.6 : 1,
+                x: 0,
+                scale: 1,
               }}
               transition={TRANSITION}
-              whileTap={isTop ? WHILE_TAP : undefined}
+              whileTap={isTop ? { x: 1000, scale: 0.9, opacity: 0.7, transition: TRANSITION } : undefined}
               onClick={isTop ? advance : undefined}
               role={isTop ? 'button' : undefined}
               tabIndex={isTop ? 0 : undefined}
               aria-label={isTop ? '点击查看下一张' : undefined}
-              onKeyDown={
-                isTop
-                  ? (e) => { if (e.key === 'Enter' || e.key === ' ') advance() }
-                  : undefined
-              }
+              onKeyDown={isTop ? (e) => { if (e.key === 'Enter' || e.key === ' ') advance() } : undefined}
             >
               {images ? (
                 <img
@@ -123,10 +93,7 @@ export function GalleryStack({
                   draggable={false}
                 />
               ) : (
-                <PlaceholderCard
-                  label={placeholderLabels[itemIndex]}
-                  colorIndex={itemIndex}
-                />
+                <PlaceholderCard label={placeholderLabels[itemIndex]} colorIndex={itemIndex} />
               )}
             </motion.div>
           )
