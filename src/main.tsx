@@ -1,6 +1,8 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, RouterProvider } from 'react-router'
+import './builder-registry'
+import { BuilderWrapper } from './components/BuilderWrapper'
 import './index.css'
 import { Layout } from './components/Layout'
 import { HomePage } from './pages/Home'
@@ -29,21 +31,21 @@ const router = createBrowserRouter([
   {
     element: <Layout />,
     children: [
-      { path: '/', element: <HomePage /> },
-      { path: '/about', element: <AboutPage /> },
-      { path: '/curriculum', element: <CurriculumPage /> },
-      { path: '/curriculum/:slug', element: <CurriculumDetailPage /> },
-      { path: '/teachers', element: <TeachersPage /> },
-      { path: '/teachers/:slug', element: <TeacherDetailPage /> },
-      { path: '/safety', element: <SafetyPage /> },
-      { path: '/news', element: <NewsPage /> },
-      { path: '/news/:slug', element: <NewsDetailPage /> },
-      { path: '/admissions', element: <AdmissionsPage /> },
-      { path: '/admissions/visit', element: <VisitPage /> },
-      { path: '/admissions/apply', element: <ApplyPage /> },
-      { path: '/contact', element: <ContactPage /> },
-      { path: '/privacy', element: <PrivacyPage /> },
-      { path: '/terms', element: <TermsPage /> },
+      { path: '/', element: <BuilderWrapper><HomePage /></BuilderWrapper> },
+      { path: '/about', element: <BuilderWrapper><AboutPage /></BuilderWrapper> },
+      { path: '/curriculum', element: <BuilderWrapper><CurriculumPage /></BuilderWrapper> },
+      { path: '/curriculum/:slug', element: <BuilderWrapper><CurriculumDetailPage /></BuilderWrapper> },
+      { path: '/teachers', element: <BuilderWrapper><TeachersPage /></BuilderWrapper> },
+      { path: '/teachers/:slug', element: <BuilderWrapper><TeacherDetailPage /></BuilderWrapper> },
+      { path: '/safety', element: <BuilderWrapper><SafetyPage /></BuilderWrapper> },
+      { path: '/news', element: <BuilderWrapper><NewsPage /></BuilderWrapper> },
+      { path: '/news/:slug', element: <BuilderWrapper><NewsDetailPage /></BuilderWrapper> },
+      { path: '/admissions', element: <BuilderWrapper><AdmissionsPage /></BuilderWrapper> },
+      { path: '/admissions/visit', element: <BuilderWrapper><VisitPage /></BuilderWrapper> },
+      { path: '/admissions/apply', element: <BuilderWrapper><ApplyPage /></BuilderWrapper> },
+      { path: '/contact', element: <BuilderWrapper><ContactPage /></BuilderWrapper> },
+      { path: '/privacy', element: <BuilderWrapper><PrivacyPage /></BuilderWrapper> },
+      { path: '/terms', element: <BuilderWrapper><TermsPage /></BuilderWrapper> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },
