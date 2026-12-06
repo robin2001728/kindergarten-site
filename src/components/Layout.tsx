@@ -23,8 +23,6 @@ function SiteNav() {
   const [scrolled, setScrolled] = useState(() => typeof window !== 'undefined' && window.scrollY > 120)
   const [openAt, setOpenAt] = useState<string | null>(null)
   const open = openAt === pathname
-  const visibleNav = nav.filter((item) => ['/', '/about', '/curriculum', '/teachers', '/contact'].includes(item.to))
-
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 120)
     update()
@@ -45,7 +43,7 @@ function SiteNav() {
     <header className={cx('site-nav', scrolled && 'is-scrolled')}>
       <nav aria-label="主导航" className="nav-inner">
         <Brand />
-        <ul className="desktop-nav">{visibleNav.map((item) => <li key={item.to}><NavLink to={item.to} end={item.to === '/'} className={({ isActive }) => cx('nav-link', isActive && 'is-active')}>{item.label}</NavLink></li>)}</ul>
+        <ul className="desktop-nav">{nav.map((item) => <li key={item.to}><NavLink to={item.to} end={item.to === '/'} className={({ isActive }) => cx('nav-link', isActive && 'is-active')}>{item.label}</NavLink></li>)}</ul>
         <div className="nav-actions"><ButtonLink to={primaryCta.to} className="nav-cta"><span className="mobile-cta-label">预约参观</span><span className="desktop-cta-label">{primaryCta.label}</span></ButtonLink><MenuToggle open={open} onClick={() => setOpenAt(open ? null : pathname)} /></div>
       </nav>
     </header>
