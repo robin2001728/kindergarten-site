@@ -1,12 +1,11 @@
-import { useState } from 'react'
-import { motion, AnimatePresence, LayoutGroup } from 'framer-motion'
+import { useState, useCallback } from 'react'
+import { motion, LayoutGroup } from 'framer-motion'
 import { ImageSquare } from '@phosphor-icons/react'
 import { cx } from '../lib/cls'
 
 export type GalleryImage = { src: string; alt: string }
 
-const ROTATIONS = [-6, 4, -2, 7, -4, 3, -5, 5]
-
+const ROTATIONS = [-6, 4, -2, 7, -4, 3]
 const BG_COLORS = ['#E0D5C5', '#D6E59A', '#C9E0F2', '#F9D8C0', '#F6D7E8']
 
 function PlaceholderCard({ label, colorIndex }: { label: string; colorIndex: number }) {
@@ -22,11 +21,8 @@ function PlaceholderCard({ label, colorIndex }: { label: string; colorIndex: num
   )
 }
 
-/**
- * Stacked-card gallery that mimics the Framer Gallery Stack component.
- * Clicking the top card sends it flying to the right, then it re-inserts
- * at the bottom of the stack via framer-motion FLIP layout animation.
- */
+type CardEntry = { id: string; gen: number }
+
 export function GalleryStack({
   images,
   placeholderLabels = ['园所环境全景', '室内环境', '户外活动场地'],
@@ -36,62 +32,90 @@ export function GalleryStack({
   placeholderLabels?: string[]
   className?: string
 }) {
-  const items = images
-    ? images.map((img, i) => ({ id: `img-${i}`, ...img }))
-    : placeholderLabels.map((label, i) => ({ id: `ph-${i}`, label, colorIndex: i }))
+  const baseIds = images
+    ? images.map((_, i) => `img-${i}`)
+    : placeholderLabels.map((_, i) => `ph-${i}`)
 
-  const [stack, setStack] = useState(items.map((item) => item.id))
+  // stack: bottom → top; gen increments each time a card is sent to bottom
+  const [stack, setStack] = useState<CardEntry[]>(() =>
+    baseIds.map((id) => ({ id, gen: 0 }))
+  )
+  const [topExiting, setTopExiting] = useState(false)
 
-  function advance() {
+  const count = stack.length
+
+  const advance = useCallback(() => {
+    if (topExiting) return
+    setTopExiting(true)
+  }, [topExiting])
+
+  function onExitComplete() {
+    setTopExiting(false)
     setStack((prev) => {
       const next = [...prev]
       const top = next.pop()!
-      next.unshift(top)
+      next.unshift({ id: top.id, gen: top.gen + 1 })
       return next
     })
   }
 
-  const count = stack.length
-
   return (
     <LayoutGroup>
       <div className={cx('gallery-stack-root', className)} role="region" aria-label="图片展示">
-        <AnimatePresence initial={false}>
-          {stack.map((id, stackPos) => {
-            const isTop = stackPos === count - 1
-            const itemIndex = items.findIndex((it) => it.id === id)
-            const rot = ROTATIONS[itemIndex % ROTATIONS.length]
-            // bottom cards get progressively smaller rotation steps toward center
-            const rotAdj = isTop ? 0 : rot
-            const zIdx = stackPos + 1
+        {stack.map((entry, stackPos) => {
+          const isTop = stackPos === count - 1
+          const itemIndex = baseIds.indexOf(entry.id)
+          const rot = isTop ? 0 : ROTATIONS[itemIndex % ROTATIONS.length]
+          const reactKey = `${entry.id}-${entry.gen}`
 
-            return (
-              <motion.div
-                key={id}
-                layoutId={id}
-                className="gallery-stack-card"
-                style={{ zIndex: zIdx }}
-                initial={{ x: 600, opacity: 0, rotate: rot, scale: 0.9 }}
-                animate={{ x: 0, opacity: 1, rotate: rotAdj, scale: 1 }}
-                exit={{ x: 700, opacity: 0, scale: 0.88, rotate: rot, transition: { duration: 0.85, ease: [0.4, 0, 0.8, 1] } }}
-                transition={{ duration: 1.0, ease: [0.12, 0.23, 0.5, 1], opacity: { duration: 1.4, ease: 'easeIn' } }}
-                whileTap={isTop ? { x: 60, scale: 0.95, opacity: 0.7 } : undefined}
-                onClick={isTop ? advance : undefined}
-                role={isTop ? 'button' : undefined}
-                tabIndex={isTop ? 0 : undefined}
-                aria-label={isTop ? '点击查看下一张' : undefined}
-                onKeyDown={isTop ? (e) => { if (e.key === 'Enter' || e.key === ' ') advance() } : undefined}
-              >
-                {'label' in (items[itemIndex] as object & { label?: string })
-                  ? <PlaceholderCard label={(items[itemIndex] as { label: string }).label} colorIndex={itemIndex} />
-                  : <img src={(items[itemIndex] as GalleryImage).src} alt={(items[itemIndex] as GalleryImage).alt} className="gallery-stack-img" draggable={false} />
+          return (
+            <motion.div
+              key={reactKey}
+              layoutId={entry.id}
+              className="gallery-stack-card"
+              style={{ zIndex: stackPos + 1 }}
+              // fade in from opacity 0 on remount (bottom insert)
+              initial={{ opacity: 0, x: 1200, rotate: rot, scale: 0.85 }}
+              animate={
+                isTop && topExiting
+                  ? { opacity: 0, x: 1200, rotate: 0, scale: 0.85 }
+                  : { opacity: 1, x: 0, rotate: rot, scale: 1 }
+              }
+              transition={{
+                duration: 1.5,
+                ease: [0.12, 0.23, 0.5, 1],
+                opacity: { duration: 1.5, ease: [0, 0, 0.5, 1] },
+              }}
+              onAnimationComplete={(def) => {
+                if (isTop && topExiting && (def as { opacity?: number }).opacity === 0) {
+                  onExitComplete()
                 }
-              </motion.div>
-            )
-          })}
-        </AnimatePresence>
+              }}
+              onClick={isTop && !topExiting ? advance : undefined}
+              role={isTop ? 'button' : undefined}
+              tabIndex={isTop ? 0 : undefined}
+              aria-label={isTop ? '点击查看下一张' : undefined}
+              onKeyDown={
+                isTop && !topExiting
+                  ? (e) => { if (e.key === 'Enter' || e.key === ' ') advance() }
+                  : undefined
+              }
+            >
+              {images ? (
+                <img
+                  src={images[itemIndex].src}
+                  alt={images[itemIndex].alt}
+                  className="gallery-stack-img"
+                  draggable={false}
+                />
+              ) : (
+                <PlaceholderCard label={placeholderLabels[itemIndex]} colorIndex={itemIndex} />
+              )}
+            </motion.div>
+          )
+        })}
         <p className="gallery-stack-hint" aria-hidden>
-          点击切换 {count - stack.indexOf(stack[count - 1])} / {count}
+          点击切换 · {count} 张
         </p>
       </div>
     </LayoutGroup>
