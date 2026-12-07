@@ -560,7 +560,7 @@ main form fieldset { background: #C9E0F2; }
   .hero-subtitle { max-width: 480px; font-size: 17px; }
   .hero-actions { width: 100%; gap: 10px; }
   .hero-actions a { min-height: 48px; padding: 11px 18px; font-size: 13px; }
-  .hero-carousel-wrap { height: 320px; margin: 44px auto 0; }
+  .hero-carousel-wrap { margin: 44px auto 0; }
   .hero-frame { padding: 9px; font-size: 11px; }
   .hero-frame-main { top: 20px; left: 50%; width: 170px; height: 195px; min-height: 0; }
   .hero-frame-left { top: 35px; left: 8px; width: 90px; height: 165px; min-height: 0; }

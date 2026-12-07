@@ -78,6 +78,7 @@ export function HeroSection({
             cardWidth={220}
             cardHeight={300}
             speed={28}
+            height={420}
             className="hero-carousel"
           />
         </div>
