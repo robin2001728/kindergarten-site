@@ -157,6 +157,7 @@ a[class*="rounded-[100px]"], button[class*="rounded-[100px]"] { border-radius: 1
 .builder-editor-canvas:has([data-builder-content-id])::before { display: none; }
 .builder-editor-canvas > * { position: relative; z-index: 1; min-height: calc(60vh - 100px); }
 .builder-editor-canvas [builder-type="blocks"] { min-height: calc(60vh - 100px); }
+.builder-editor-active .builder-section-root { position: relative; z-index: 0; pointer-events: auto; }
 .site-nav.is-scrolled { border-bottom: 1px solid rgb(20 38 29 / 8%); background: #F4F0E5; box-shadow: 0 5px 20px rgb(20 38 29 / 5%); }
 .nav-inner { display: flex; width: min(100%, 1200px); height: 76px; align-items: center; justify-content: space-between; gap: 28px; margin-inline: auto; }
 .brand-lockup { display: inline-flex; min-width: max-content; align-items: center; gap: 10px; color: var(--color-ink); font-size: 16px; font-weight: 800; text-decoration: none; }

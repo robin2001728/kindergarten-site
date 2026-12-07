@@ -201,7 +201,7 @@ const teacherColors = ['mentor-primary', 'card-green', 'card-pink', 'card-orange
 
 export function TeachersSection({ heading = '认识我们的老师们', description = '教师姓名、岗位、资质与介绍待园所提供；照片在取得本人授权后展示。', photo = '' }: { heading?: string; description?: string; photo?: string } = {}) {
   return (
-    <section className="home-section mentors-section" aria-labelledby="teachers-title">
+    <section className="home-section mentors-section builder-section-root" aria-labelledby="teachers-title">
       <Container>
         <Appear className="center-heading"><Eyebrow tone="orange">师资团队</Eyebrow><h2 id="teachers-title" className="display-title">{heading === '认识我们的老师们' ? <>认识我们的 <em className="accent-word">老师们</em></> : heading}</h2><p>{description}</p></Appear>
         <Appear stagger className="mentor-grid">
@@ -228,7 +228,7 @@ const classes = [
 
 export function ClassSection({ heading = '从孩子现在所在出发', description = '每个年龄阶段都有不同的生活与学习需要。招生年龄、班级设置和培养重点待园所提供。' }: { heading?: string; description?: string } = {}) {
   return (
-    <section className="home-section class-section" aria-labelledby="class-title">
+    <section className="home-section class-section builder-section-root" aria-labelledby="class-title">
       <Container>
         <div className="class-heading">
           <div><Eyebrow tone="green">年龄班</Eyebrow><h2 id="class-title" className="display-title">{heading === '从孩子现在所在出发' ? <>从孩子 <em className="accent-word">现在</em><br /><em className="accent-word">所在</em> 出发</> : heading}</h2></div>
@@ -249,7 +249,7 @@ export function ClassSection({ heading = '从孩子现在所在出发', descript
 export function LifeSection({ heading = '在适合孩子 成长的地方', description = '在游戏、生活与户外活动中探索。每日安排与环境照片待园所提供。', photo = '' }: { heading?: string; description?: string; photo?: string } = {}) {
   const moments = ['晨间活动', '区域探究', '户外运动', '午餐与午休']
   return (
-    <section className="home-section life-section" aria-labelledby="life-title">
+    <section className="home-section life-section builder-section-root" aria-labelledby="life-title">
       <Container className="life-layout">
         <Appear>{photo ? <img src={photo} alt="园内生活与活动环境" className="life-photo" /> : <PhotoPlaceholder label="园内生活与活动环境" className="life-photo" />}</Appear>
         <Appear className="life-copy life-action-container">
@@ -267,7 +267,7 @@ export function LifeSection({ heading = '在适合孩子 成长的地方', descr
 
 export function ReviewsSection({ heading = '家长们 怎么说', description = '评价内容将在取得家长同意并收到真实反馈后发布。' }: { heading?: string; description?: string } = {}) {
   return (
-    <section className="home-section reviews-section" aria-labelledby="reviews-title">
+    <section className="home-section reviews-section builder-section-root" aria-labelledby="reviews-title">
       <Container>
         <Appear className="center-heading"><Eyebrow tone="blue">家长评价</Eyebrow><h2 id="reviews-title" className="display-title">{heading === '家长们 怎么说' ? <>家长们 <em className="accent-word">怎么说</em></> : heading}</h2><p>{description}</p></Appear>
         <Appear stagger className="review-grid">
@@ -293,14 +293,14 @@ const faqItems = [
 ]
 
 export function FaqSection({ heading = '家长关心的问题', description = '更多信息可以在参观时向老师了解。', items = faqItems }: { heading?: string; description?: string; items?: { question: string; answer: string }[] } = {}) {
-  return <section className="home-section faq-section" aria-labelledby="faq-title"><Container className="faq-layout">
+  return <section className="home-section faq-section builder-section-root" aria-labelledby="faq-title"><Container className="faq-layout">
     <Appear><Eyebrow tone="orange">常见问题</Eyebrow><h2 id="faq-title" className="display-title">{heading === '家长关心的问题' ? <>家长关心的 <em className="accent-word">问题</em></> : heading}</h2><p>{description}</p><Link to="/contact" className="text-link">联系园所 <ArrowRight size={18} aria-hidden /></Link></Appear>
     <Appear stagger className="faq-list">{items.map(({ question, answer }) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</Appear>
     </Container><WaveDivider topColor="#F4F0E5" bottomColor="#14261D" /></section>
 }
 
 export function AdmissionsSection({ heading = '带孩子来园 看一看', description = '预约来园参观，看看教室和活动空间，与老师当面交流。', ageRange = '招生年龄范围', classInfo = '班级名额', admissionsDate = '报名时间' }: { heading?: string; description?: string; ageRange?: string; classInfo?: string; admissionsDate?: string } = {}) {
-  return <section className="home-section admissions-cta" aria-labelledby="admissions-title">
+  return <section className="home-section admissions-cta builder-section-root" aria-labelledby="admissions-title">
     <div className="cta-color-field" aria-hidden><span /><span /><span /></div>
     <Container className="cta-content"><Appear>
       <Eyebrow tone="white">招生入园 · 具体安排待园所提供</Eyebrow>
