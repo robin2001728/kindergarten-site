@@ -19,6 +19,7 @@ import { EditablePhoto } from '../components/EditablePhoto'
 import { useSiteValues } from '../contexts/EditContext'
 import { CourseCard3D } from '../components/CourseCard3D'
 import { GalleryStack } from '../components/GalleryStack'
+import { CardStack } from '../components/CardStack'
 
 function Appear({ children, className = '', delay = 0, stagger = false }: { children: ReactNode; className?: string; delay?: number; stagger?: boolean }) {
   const ref = useAppear<HTMLDivElement>(delay)
@@ -178,7 +179,7 @@ export function ProcessSection({ heading = '我们 怎么做', description = '�
             <Eyebrow tone="pink">入园流程</Eyebrow>
             <h2 id="process-title" className="display-title">{heading === '我们 怎么做' ? <>我们 <em className="accent-word">怎么做</em></> : heading}</h2>
             <p>{description}</p>
-            {photo ? <img src={photo} alt="家长参观园所环境" className="process-photo" /> : <PhotoPlaceholder label="家长参观园所环境" className="process-photo" />}
+            {photo ? <img src={photo} alt="家长参观园所环境" className="process-photo" /> : <CardStack placeholderLabels={['参观园所环境', '家长交流现场', '教室环境展示', '户外活动空间']} ratio="4 / 3" className="process-photo" />}
           </Appear>
           <Appear stagger className="step-list">
             {steps.map((step, index) => <article className="step-card" key={step.title}>
