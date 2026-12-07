@@ -17,6 +17,7 @@ import { useAppear } from '../hooks/useAppear'
 import { EditableText } from '../components/EditableText'
 import { EditablePhoto } from '../components/EditablePhoto'
 import { useSiteValues } from '../contexts/EditContext'
+import { CourseCard3D } from '../components/CourseCard3D'
 
 function Appear({ children, className = '', delay = 0, stagger = false }: { children: ReactNode; className?: string; delay?: number; stagger?: boolean }) {
   const ref = useAppear<HTMLDivElement>(delay)
@@ -92,6 +93,7 @@ const courses = [
   { icon: Plant, title: '科学与探索', text: '观察、提问，在动手中发现身边的规律。', color: 'pink', linkTo: '/curriculum' },
   { icon: Palette, title: '艺术与创造', text: '通过绘画、音乐和表演表达感受；特色课程待园所提供。', color: 'orange', linkTo: '/curriculum' },
 ]
+const courseAccentColors: Record<string, string> = { blue: '#C9E0F2', green: '#D6E59A', pink: '#F6D7E8', orange: '#F9D8C0' }
 
 export function CoursesSection({ heading = '探索 课程', healthDescription = courses[0].text, languageDescription = courses[1].text, scienceDescription = courses[2].text, artDescription = courses[3].text }: { heading?: string; healthDescription?: string; languageDescription?: string; scienceDescription?: string; artDescription?: string } = {}) {
   const courseDescriptions: Record<string, string> = { '健康与体能': healthDescription, '语言与社会': languageDescription, '科学与探索': scienceDescription, '艺术与创造': artDescription }
@@ -106,12 +108,16 @@ export function CoursesSection({ heading = '探索 课程', healthDescription = 
       <Container>
         <Appear><SectionTitle eyebrow="课程领域" tone="green" title={heading === '探索 课程' ? <>探索 <em className="accent-word">课程</em></> : heading} action={<ButtonLink to="/curriculum" variant="primary" className="section-action">全部课程 <ArrowRight size={18} aria-hidden /></ButtonLink>} /></Appear>
         <Appear stagger className="course-grid">
-          {courses.map(({ icon: Icon, title, text, color }) => <article className={`course-card card-${color}`} key={title}>
-            <span className="course-icon"><Icon size={28} weight="duotone" aria-hidden /></span>
-            <h3>{title}</h3><EditableText id={courseContentIds[title]} fallback={courseDescriptions[title] ?? text} as="p" />
-            <PhotoPlaceholder label={`${title}活动环境`} className="course-image" />
-            <Link to="/curriculum" aria-label={`了解${title}`} className="round-arrow"><ArrowRight size={20} aria-hidden /></Link>
-          </article>)}
+          {courses.map(({ icon: Icon, title, text, color }) => <CourseCard3D
+            key={title}
+            icon={<Icon size={28} weight="duotone" aria-hidden />}
+            title={title}
+            description={<EditableText id={courseContentIds[title]} fallback={courseDescriptions[title] ?? text} as="p" />}
+            image={<PhotoPlaceholder label={`${title}活动环境`} className="course-image" />}
+            link={<Link to="/curriculum" aria-label={`了解${title}`} className="round-arrow"><ArrowRight size={20} aria-hidden /></Link>}
+            colorClass={`card-${color}`}
+            accentColor={courseAccentColors[color]}
+          />)}
         </Appear>
       </Container>
       <WaveDivider topColor="#F4F0E5" bottomColor="#F4F0E5" />

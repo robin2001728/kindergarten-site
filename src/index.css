@@ -282,6 +282,12 @@ main .form-success, main [role="status"] { border-radius: 20px; }
 .course-image { width: 100%; min-height: 138px; flex: 1; border: 0; border-radius: 12px; background: rgb(255 255 255 / 36%); padding: 12px; font-size: 13px; }
 .round-arrow { position: absolute; right: 16px; bottom: 16px; display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: #14261D; color: #FFFFFF; }
 .course-card .photo-placeholder small { display: none; }
+.course-card-perspective { min-width: 0; }
+.course-card-3d { position: relative; overflow: hidden; transform-style: preserve-3d; }
+.course-card-glow { position: absolute; inset: -30%; filter: blur(25px); pointer-events: none; z-index: 0; }
+.course-card-inner { position: relative; z-index: 1; display: flex; width: 100%; min-width: 0; flex: 1; flex-direction: column; gap: inherit; height: 100%; }
+.course-card-image-parallax { position: relative; width: 100%; min-width: 0; flex: 1; }
+.course-card-image-parallax .course-image { height: 100%; }
 .course-card-stack-root { position: relative; width: min(100%, 680px); height: 455px; margin: 0 auto; cursor: pointer; touch-action: manipulation; }
 .course-card-stack-card { position: absolute; top: 14px; right: 0; left: 0; display: flex; width: min(calc(100% - 56px), 580px); height: 398px; align-items: flex-start; flex-direction: column; gap: 13px; margin-inline: auto; padding: 22px; border: 1px solid rgb(20 38 29 / 10%); border-radius: 20px; box-shadow: 0 16px 42px rgb(20 38 29 / 12%); transform-origin: 50% 88%; }
 .course-card-stack-card h3 { margin: 0; font-size: 21px; font-weight: 750; }
