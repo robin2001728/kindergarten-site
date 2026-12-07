@@ -12,7 +12,6 @@ import {
 import { Link } from 'react-router'
 import { primaryCta } from '../config/site'
 import { ButtonLink, Container, Placeholder } from '../components/ui'
-import { CourseCardStack, type CourseCardItem } from '../components/CourseCardStack'
 import { WaveDivider } from '../components/WaveDivider'
 import { useAppear } from '../hooks/useAppear'
 import { EditableText } from '../components/EditableText'
@@ -87,7 +86,7 @@ export function HeroSection({
   )
 }
 
-const courses: CourseCardItem[] = [
+const courses = [
   { icon: ShieldCheck, title: '健康与体能', text: '身体动作、生活习惯与安全意识。', color: 'blue', linkTo: '/curriculum' },
   { icon: BookOpenText, title: '语言与社会', text: '倾听表达、阅读故事、交朋友并学习关心他人。', color: 'green', linkTo: '/curriculum' },
   { icon: Plant, title: '科学与探索', text: '观察、提问，在动手中发现身边的规律。', color: 'pink', linkTo: '/curriculum' },
@@ -95,23 +94,25 @@ const courses: CourseCardItem[] = [
 ]
 
 export function CoursesSection({ heading = '探索 课程', healthDescription = courses[0].text, languageDescription = courses[1].text, scienceDescription = courses[2].text, artDescription = courses[3].text }: { heading?: string; healthDescription?: string; languageDescription?: string; scienceDescription?: string; artDescription?: string } = {}) {
+  const courseDescriptions: Record<string, string> = { '健康与体能': healthDescription, '语言与社会': languageDescription, '科学与探索': scienceDescription, '艺术与创造': artDescription }
   const courseContentIds: Record<string, string> = {
     '健康与体能': 'courses.health.text',
-    '语言与社交': 'courses.language.text',
+    '语言与社会': 'courses.language.text',
     '科学与探索': 'courses.science.text',
     '艺术与创造': 'courses.art.text',
   }
-  const items = courses.map((course) => ({ ...course, contentId: courseContentIds[course.title], text: {
-    '健康与体能': healthDescription,
-    '语言与社交': languageDescription,
-    '科学与探索': scienceDescription,
-    '艺术与创造': artDescription,
-  }[course.title] ?? course.text }))
   return (
     <section className="home-section section-cream" aria-labelledby="courses-title">
       <Container>
         <Appear><SectionTitle eyebrow="课程领域" tone="green" title={heading === '探索 课程' ? <>探索 <em className="accent-word">课程</em></> : heading} action={<ButtonLink to="/curriculum" variant="primary" className="section-action">全部课程 <ArrowRight size={18} aria-hidden /></ButtonLink>} /></Appear>
-        <CourseCardStack items={items} />
+        <Appear stagger className="course-grid">
+          {courses.map(({ icon: Icon, title, text, color }) => <article className={`course-card card-${color}`} key={title}>
+            <span className="course-icon"><Icon size={28} weight="duotone" aria-hidden /></span>
+            <h3>{title}</h3><EditableText id={courseContentIds[title]} fallback={courseDescriptions[title] ?? text} as="p" />
+            <PhotoPlaceholder label={`${title}活动环境`} className="course-image" />
+            <Link to="/curriculum" aria-label={`了解${title}`} className="round-arrow"><ArrowRight size={20} aria-hidden /></Link>
+          </article>)}
+        </Appear>
       </Container>
       <WaveDivider topColor="#F4F0E5" bottomColor="#F4F0E5" />
     </section>
