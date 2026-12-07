@@ -10,7 +10,7 @@ import {
   UsersFour,
 } from '@phosphor-icons/react'
 import { Link } from 'react-router'
-import { primaryCta, site } from '../config/site'
+import { primaryCta } from '../config/site'
 import { ButtonLink, Container, Placeholder } from '../components/ui'
 import { WaveDivider } from '../components/WaveDivider'
 import { useAppear } from '../hooks/useAppear'
@@ -68,7 +68,6 @@ export function HeroSection({
     <section className="home-hero" aria-labelledby="hero-title">
       <Container className="hero-content">
         <Appear className="hero-copy">
-          <Eyebrow tone="pink">{site.city.replace('市', '')} · {site.district} · 招生年龄待园所提供</Eyebrow>
           <EditableText id="hero.title" htmlId="hero-title" fallback={title} as="h1" className="hero-title" format={formatHeroTitle} />
           <EditableText id="hero.subtitle" fallback={subtitle} as="p" className="hero-subtitle" />
           <div className="hero-actions">
@@ -82,12 +81,6 @@ export function HeroSection({
           <EditablePhoto id="hero.photo.right" className="hero-frame hero-frame-small hero-frame-right" fallback={photoRight ? <img src={photoRight} alt="户外活动空间" className="hero-frame hero-frame-small hero-frame-right" /> : <PhotoPlaceholder label="户外活动空间" className="hero-frame hero-frame-small hero-frame-right" />} />
         </Appear>
       </Container>
-      <div className="hero-marquee" aria-hidden="true">
-        <div className="hero-marquee-track">
-          <span>园所环境 · 自然采光 · 户外操场 · 午餐与午休 · 专业师资 · 安全接送</span>
-          <span>园所环境 · 自然采光 · 户外操场 · 午餐与午休 · 专业师资 · 安全接送</span>
-        </div>
-      </div>
       <WaveDivider topColor="#F4F0E5" bottomColor="#F4F0E5" className="hero-wave" />
     </section>
   )
@@ -296,7 +289,7 @@ export function FaqSection({ heading = '家长关心的问题', description = '�
   return <section className="home-section faq-section builder-section-root" aria-labelledby="faq-title"><Container className="faq-layout">
     <Appear><Eyebrow tone="orange">常见问题</Eyebrow><h2 id="faq-title" className="display-title">{heading === '家长关心的问题' ? <>家长关心的 <em className="accent-word">问题</em></> : heading}</h2><p>{description}</p><Link to="/contact" className="text-link">联系园所 <ArrowRight size={18} aria-hidden /></Link></Appear>
     <Appear stagger className="faq-list">{items.map(({ question, answer }) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</Appear>
-    </Container><WaveDivider topColor="#F4F0E5" bottomColor="#14261D" /></section>
+    </Container></section>
 }
 
 export function AdmissionsSection({ heading = '带孩子来园 看一看', description = '预约来园参观，看看教室和活动空间，与老师当面交流。', ageRange = '招生年龄范围', classInfo = '班级名额', admissionsDate = '报名时间' }: { heading?: string; description?: string; ageRange?: string; classInfo?: string; admissionsDate?: string } = {}) {
