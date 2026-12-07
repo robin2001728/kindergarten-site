@@ -191,7 +191,6 @@ a[class*="rounded-[100px]"], button[class*="rounded-[100px]"] { border-radius: 1
 .qr-group figure [role="img"] { border-color: #B26E45; background: #F9D8C0; }
 .qr-group figcaption { gap: 5px; }
 .qr-extra { display: flex; flex-wrap: wrap; gap: 4px; }
-.footer-wave { height: 55px; background: #F4F0E5; }
 .site-footer { position: relative; overflow: hidden; background: #14261D; color: #FFFFFF; }
 .footer-main { display: grid; grid-template-columns: 1.1fr .7fr 1.2fr; gap: 64px; padding-top: 66px; padding-bottom: 56px; }
 .footer-main > .appear { min-width: 0; }
@@ -302,13 +301,15 @@ main .form-success, main [role="status"] { border-radius: 20px; }
 .belief-intro .accent-word { font-size: 1.05em; }
 .belief-layout { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 38px; }
 .belief-card { position: relative; z-index: 1; padding: 34px; border-radius: 20px; background: #14261D; color: #FFFFFF; box-shadow: 10px 12px 0 #D6E59A; }
-.belief-card-eyebrow { display: flex; align-items: center; gap: 8px; margin: 0 0 30px; color: #FFFFFF; font-size: 16px; }
+.belief-card-eyebrow { display: flex; align-items: center; gap: 8px; margin: 0 0 30px; color: #FFFFFF; font-size: 18px; }
 .belief-card-eyebrow span { color: #E8722C; font-size: 24px; }
 .belief-stat-list { display: grid; gap: 18px; }
 .belief-stat { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid rgb(255 255 255 / 20%); }
-.belief-stat strong { max-width: 62%; font-size: 22px; }
+.belief-stat strong { max-width: 62%; font-size: 16px; }
 .belief-stat strong > span { background: transparent; border-color: #F9D8C0; color: #FFFFFF; white-space: normal; }
-.belief-stat > span { color: rgb(255 255 255 / 74%); font-size: 15px; text-align: right; }
+.belief-stat .inline-flex { font-size: 16px; }
+.belief-stat > span { color: rgb(255 255 255 / 74%); font-size: 16px; text-align: right; }
+.belief-intro .inline-flex.min-h-12 { font-size: 18px; }
 .belief-photo { height: clamp(200px, 28vw, 360px); max-width: 520px; width: 100%; transform: rotate(2deg); }
 .process-section { background: #F4F0E5; }
 .process-layout { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px,6vw,78px); }
@@ -398,8 +399,8 @@ main .form-success, main [role="status"] { border-radius: 20px; }
 .cta-content h2 .accent-word { color: #D6E59A; }
 .cta-content p { max-width: 680px; margin: 0; color: rgb(255 255 255 / 78%); font-size: 17px; }
 .cta-fact-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
-.cta-fact-chips > span { display: flex; align-items: center; gap: 7px; color: rgb(255 255 255 / 78%); font-size: 12px; }
-.cta-fact-chips .inline-flex { border-color: rgb(255 255 255 / 35%); background: transparent; color: #FFFFFF; }
+.cta-fact-chips > span { display: flex; align-items: center; gap: 7px; color: rgb(255 255 255 / 78%); font-size: 15px; }
+.cta-fact-chips .inline-flex { border-color: rgb(255 255 255 / 35%); background: transparent; color: #FFFFFF; font-size: 15px; }
 .cta-content .cta-secondary { border-color: #FFFFFF !important; color: #FFFFFF !important; }
 .cta-content .cta-secondary:hover { background: rgb(255 255 255 / 12%) !important; }
 .cta-wave { position: absolute; right: 0; bottom: 0; left: 0; height: 52px; }

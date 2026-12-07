@@ -4,7 +4,6 @@ import { ArrowRight, CalendarCheck, Phone } from '@phosphor-icons/react'
 import { nav, primaryCta, site } from '../config/site'
 import { ButtonLink, Container, Fact, QrCard, Reveal } from './ui'
 import { cx } from '../lib/cls'
-import { WaveDivider } from './WaveDivider'
 
 function LogoMark() {
   return <span className="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="10" fill="currentColor" /><path d="M12 20h16M20 12v16" stroke="white" strokeWidth="3" strokeLinecap="round" /></svg></span>
@@ -74,7 +73,6 @@ function CtaBand() {
 function SiteFooter() {
   const year = new Date().getFullYear()
   return <footer className="site-footer">
-    <WaveDivider topColor="#F4F0E5" bottomColor="#14261D" className="footer-wave" />
     <Container className="footer-main">
       <Reveal className="footer-brand-column"><Brand /><dl><div><dt>地址</dt><dd>{site.city}{site.district} <Fact value={site.address} label="详细地址" /></dd></div><div><dt>电话</dt><dd>{site.phone ? <a href={`tel:${site.phone}`}>{site.phone}</a> : <Fact value={null} label="咨询电话" />}</dd></div><div><dt>邮箱</dt><dd><Fact value={site.email} label="邮箱" /></dd></div><div><dt>接待时间</dt><dd><Fact value={site.receptionHours} label="接待时间" /></dd></div></dl></Reveal>
       <Reveal><nav className="footer-links" aria-label="页脚导航"><h2>Pages</h2><ul>{nav.map((item) => <li key={item.to}><Link to={item.to}>{item.label}</Link></li>)}<li><Link to="/admissions/visit">预约参观</Link></li><li><Link to="/admissions/apply">入园报名</Link></li></ul></nav></Reveal>
