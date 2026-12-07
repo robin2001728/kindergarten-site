@@ -72,17 +72,17 @@ export function HeroSection({
             <ButtonLink to="/curriculum" variant="secondary">了解课程</ButtonLink>
           </div>
         </Appear>
-        <div className="hero-carousel-wrap">
-          <CurvedCarousel
-            placeholderLabels={['园所环境一角', '孩子日常活动环境', '户外活动空间', '特色活动现场', '教室环境']}
-            cardWidth={220}
-            cardHeight={300}
-            speed={28}
-            height={480}
-            className="hero-carousel"
-          />
-        </div>
       </Container>
+      <div className="hero-carousel-wrap">
+        <CurvedCarousel
+          placeholderLabels={['园所环境一角', '孩子日常活动环境', '户外活动空间', '特色活动现场', '教室环境']}
+          cardWidth={220}
+          cardHeight={300}
+          speed={28}
+          height={480}
+          className="hero-carousel"
+        />
+      </div>
       <WaveDivider topColor="#F4F0E5" bottomColor="#F4F0E5" className="hero-wave" />
     </section>
   )
