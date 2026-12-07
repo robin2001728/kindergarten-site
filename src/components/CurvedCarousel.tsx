@@ -131,7 +131,6 @@ export function CurvedCarousel({
     })
 
     let frame = 0
-    let projection = new Float64Array(0)
     let viewWidth = 0
     let viewHeight = 0
     let pixelRatio = 1
@@ -142,15 +141,6 @@ export function CurvedCarousel({
       viewHeight = Math.max(1, Math.round(rect.height * pixelRatio))
       canvas.width = viewWidth
       canvas.height = viewHeight
-      const half = viewWidth / 2
-      const bend = curve
-      projection = new Float64Array(viewWidth)
-      for (let x = 0; x < viewWidth; x++) {
-        const relative = x - half
-        const normal = relative / half
-        const arcX = relative * (1 + bend * 0.2 * normal * normal)
-        projection[x] = arcX / pixelRatio + half / pixelRatio
-      }
     }
 
     const resizeObserver = new ResizeObserver(resize)
@@ -171,14 +161,22 @@ export function CurvedCarousel({
 
       context.clearRect(0, 0, viewWidth, viewHeight)
       context.imageSmoothingEnabled = true
-      const half = viewWidth / 2
-      const cardTop = (viewHeight - cardHeight * pixelRatio) / 2
+      const logicalWidth = viewWidth / pixelRatio
+      const logicalHeight = viewHeight / pixelRatio
+      const half = logicalWidth / 2
+      const bend = curve
       const perspective = Math.max(900, (viewWidth / pixelRatio) * 1.15)
-      for (let x = 0; x < viewWidth; x++) {
-        const atlasX = ((Math.floor(projection[x] + motion.offset) % atlasWidth) + atlasWidth) % atlasWidth
-        const normal = (x - half) / half
+      const lift = Math.min(bend * 120, Math.max(0, (logicalHeight - cardHeight) / 2 + 16))
+      const arc = (x: number) => x * (1 + bend * 0.2 * Math.pow(x / half, 2))
+      for (let col = 0; col < viewWidth; col++) {
+        const x = col / pixelRatio - half
+        const normal = x / half
         const projected = perspective / (perspective + curve * 210 * normal * normal)
-        context.drawImage(atlas, atlasX, 0, 1, cardHeight, x, cardTop + (cardHeight * pixelRatio * (1 - projected)) / 2, 1, cardHeight * pixelRatio * projected)
+        const arcX = arc(x) + half
+        const atlasX = ((Math.floor(arcX + motion.offset) % atlasWidth) + atlasWidth) % atlasWidth
+        const destY = logicalHeight / 2 - lift * normal * normal - cardHeight * 0.5 * projected
+        const destH = cardHeight * projected
+        context.drawImage(atlas, atlasX, 0, 1, cardHeight, col, destY * pixelRatio, 1, destH * pixelRatio)
       }
       frame = requestAnimationFrame(draw)
     }

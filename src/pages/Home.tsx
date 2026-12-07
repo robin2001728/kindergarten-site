@@ -75,11 +75,12 @@ export function HeroSection({
       </Container>
       <div className="hero-carousel-wrap">
         <CurvedCarousel
-          placeholderLabels={['园所环境一角', '孩子日常活动环境', '户外活动空间', '特色活动现场', '教室环境']}
-          cardWidth={220}
-          cardHeight={300}
-          speed={28}
-          height={480}
+          placeholderLabels={['园所环境一角', '孩子日常活动环境', '户外活动空间', '特色活动现场', '教室环境', '师生互动']}
+          cardWidth={320}
+          cardHeight={420}
+          gap={28}
+          speed={36}
+          height={520}
           className="hero-carousel"
         />
       </div>
