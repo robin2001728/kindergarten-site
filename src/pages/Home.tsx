@@ -15,11 +15,11 @@ import { ButtonLink, Container, Placeholder } from '../components/ui'
 import { WaveDivider } from '../components/WaveDivider'
 import { useAppear } from '../hooks/useAppear'
 import { EditableText } from '../components/EditableText'
-import { EditablePhoto } from '../components/EditablePhoto'
 import { useSiteValues } from '../contexts/EditContext'
 import { CourseCard3D } from '../components/CourseCard3D'
 import { GalleryStack } from '../components/GalleryStack'
 import { CardStack } from '../components/CardStack'
+import { CurvedCarousel } from '../components/CurvedCarousel'
 
 function Appear({ children, className = '', delay = 0, stagger = false }: { children: ReactNode; className?: string; delay?: number; stagger?: boolean }) {
   const ref = useAppear<HTMLDivElement>(delay)
@@ -50,15 +50,9 @@ function PhotoPlaceholder({ label, className = '' }: { label: string; className?
 export function HeroSection({
   title = '给孩子一个每天都想去的幼儿园',
   subtitle = '来园里走一走，看看教室、操场和老师们怎样陪孩子度过一天。',
-  photoMain = '',
-  photoLeft = '',
-  photoRight = '',
 }: {
   title?: string
   subtitle?: string
-  photoMain?: string
-  photoLeft?: string
-  photoRight?: string
 } = {}) {
   const formatHeroTitle = (value: string) => {
     const tail = '幼儿园'
@@ -78,11 +72,15 @@ export function HeroSection({
             <ButtonLink to="/curriculum" variant="secondary">了解课程</ButtonLink>
           </div>
         </Appear>
-        <Appear delay={0.2} className="hero-frames">
-          <EditablePhoto id="hero.photo.left" className="hero-frame hero-frame-small hero-frame-left" fallback={photoLeft ? <img src={photoLeft} alt="园所环境一角" className="hero-frame hero-frame-small hero-frame-left" /> : <PhotoPlaceholder label="园所环境一角" className="hero-frame hero-frame-small hero-frame-left" />} />
-          <EditablePhoto id="hero.photo.main" className="hero-frame hero-frame-main" fallback={photoMain ? <img src={photoMain} alt="孩子日常活动环境" className="hero-frame hero-frame-main" /> : <PhotoPlaceholder label="孩子日常活动环境" className="hero-frame hero-frame-main" />} />
-          <EditablePhoto id="hero.photo.right" className="hero-frame hero-frame-small hero-frame-right" fallback={photoRight ? <img src={photoRight} alt="户外活动空间" className="hero-frame hero-frame-small hero-frame-right" /> : <PhotoPlaceholder label="户外活动空间" className="hero-frame hero-frame-small hero-frame-right" />} />
-        </Appear>
+        <div className="hero-carousel-wrap">
+          <CurvedCarousel
+            placeholderLabels={['园所环境一角', '孩子日常活动环境', '户外活动空间', '特色活动现场', '教室环境']}
+            cardWidth={220}
+            cardHeight={300}
+            speed={28}
+            className="hero-carousel"
+          />
+        </div>
       </Container>
       <WaveDivider topColor="#F4F0E5" bottomColor="#F4F0E5" className="hero-wave" />
     </section>
