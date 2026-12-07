@@ -456,6 +456,16 @@ main .form-success, main [role="status"] { border-radius: 20px; }
 .mentor-page-card { min-height: 155px; padding: 20px; border-radius: 20px; }
 .mentor-page-card h3 { margin: 14px 0 7px; }
 .mentor-page-card p { margin: 0; }
+.teacher-group { margin-top: 32px; }
+.teacher-group > .appear { margin-bottom: 16px; }
+.teacher-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem; }
+.teacher-card-link { display: block; height: 100%; color: inherit; text-decoration: none; }
+.teacher-card { display: flex; height: 100%; flex-direction: column; gap: 10px; }
+.teacher-card .photo-placeholder, .teacher-card-photo { width: 100%; aspect-ratio: 3 / 4; min-height: 0; border-radius: 12px; object-fit: cover; }
+.teacher-card h3 { margin: 4px 0 0; }
+.teacher-card-role { font-weight: 700; }
+.teacher-card-link .teacher-card { transition: transform 200ms ease; }
+.teacher-card-link:hover .teacher-card { transform: translateY(-3px); }
 .mentor-join-card { display: flex; align-items: center; justify-content: space-between; gap: 22px; margin-top: 20px; padding: 26px; border-radius: 20px; background: #C9E0F2; }
 .mentor-join-card h2 { margin: 13px 0 8px; }
 .mentor-join-card p { margin: 0; color: #45564B; }

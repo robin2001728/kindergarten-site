@@ -1,0 +1,48 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# taste-skill 工作文件
+.taste-skill/
+
+# 后端数据与密钥
+data/
+.env
+
+# 本地构建产物
+dist-local/
+
+# 开发辅助文件（不入仓库）
+codex-*.md
+screenshots/
+design/taste-skill-src/
+design/ai-design-skills-src/
+builder-io/
+builder-visual/
+cms-edit/
+make_photo_list.js
+make_photo_list.cjs
+*.docx
+*.html
+*.txt

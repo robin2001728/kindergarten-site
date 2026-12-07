@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
-import { CalendarCheck, ClipboardText, MapPin, Phone, EnvelopeSimple, Clock, BookOpenText, ArrowRight, CheckCircle, UsersFour } from '@phosphor-icons/react'
+import { CalendarCheck, ClipboardText, MapPin, Phone, EnvelopeSimple, Clock, BookOpenText, ArrowRight, CheckCircle } from '@phosphor-icons/react'
 import { pages } from '../content/pages'
+import { teacherGroups, teachers, type Teacher } from '../content/teachers'
 import { primaryCta, site } from '../config/site'
 import { GalleryStack } from '../components/GalleryStack'
 import { OutlinePage, PageHeader } from './OutlinePage'
@@ -47,13 +48,34 @@ const curriculumTop = <section className="program-page-preview"><Container>
 </Container></section>
 
 export const CurriculumPage = () => <OutlinePage data={pages.curriculum} accent="学习" topContent={curriculumTop} />
+
+const teacherCardColors = ['green', 'pink', 'orange'] as const
+
+function TeacherCard({ teacher, index }: { teacher: Teacher; index: number }) {
+  const card = <article className={`mentor-page-card teacher-card card-${teacherCardColors[index % teacherCardColors.length]}`}>
+    {teacher.photo
+      ? <img className="teacher-card-photo" src={teacher.photo} alt={`${teacher.role}照片`} />
+      : <PlaceholderMedia label={`${teacher.role}照片（待园所提供并取得本人授权）`} ratio="aspect-[3/4]" />}
+    <h3><Fact value={teacher.name} label="姓名" /></h3>
+    <p className="teacher-card-role">{teacher.role}</p>
+    <p><Fact value={teacher.intro} label="个人介绍" /></p>
+    <p><Fact value={teacher.cert} label="资质证书" /></p>
+    <p><Fact value={teacher.quote} label="一句话教育观" /></p>
+  </article>
+
+  return teacher.group === 'leaders'
+    ? <Link className="teacher-card-link" to="/teachers/lead-teacher" aria-label={`查看${teacher.role}介绍`}>{card}</Link>
+    : card
+}
+
 export const TeachersPage = () => <OutlinePage data={pages.teachers} accent="老师们" topContent={
   <section className="mentor-page-showcase" aria-label="师资团队展示"><Container>
-    <div className="mentor-page-feature">
-      <Reveal delay={200}><PlaceholderMedia label="园长或教师照片（待园所提供并取得本人授权）" ratio="aspect-[4/3]" /></Reveal>
-      <Reveal delay={350}><div className="mentor-page-feature-copy"><span className="eyebrow eyebrow-orange">师资团队</span><h2 className="heading-4">园长与管理团队</h2><p className="body-3">姓名、岗位经历、资质与教育理念待园所提供。</p><Fact value={null} label="姓名与岗位" /></div></Reveal>
-    </div>
-    <div className="mentor-page-small-grid">{['主班老师', '配班老师', '保育老师'].map((role, index) => <Reveal key={role} delay={200 + index * 150} className="h-full"><article className={`mentor-page-card card-${['green', 'pink', 'orange'][index]}`}><UsersFour size={25} weight="duotone" aria-hidden /><h3>{role}</h3><p><Fact value={null} label="姓名、介绍与资质" /></p></article></Reveal>)}</div>
+    {teacherGroups.map((group) => <section key={group.id} className="teacher-group" aria-labelledby={`teacher-group-${group.id}`}>
+      <Reveal><h2 id={`teacher-group-${group.id}`} className="heading-5">{group.label}</h2></Reveal>
+      <div className="teacher-grid">
+        {teachers.filter((teacher) => teacher.group === group.id).map((teacher, index) => <Reveal key={teacher.id} className="h-full"><TeacherCard teacher={teacher} index={index} /></Reveal>)}
+      </div>
+    </section>)}
     <Reveal delay={350}><div className="mentor-join-card"><div><span className="eyebrow eyebrow-blue">教师团队</span><h2 className="heading-5">加入我们的教师团队</h2><p className="body-3">招聘岗位与应聘方式待园所提供。</p></div><ButtonLink to="/contact">联系园所 <ArrowRight size={18} aria-hidden /></ButtonLink></div></Reveal>
   </Container></section>
 } />
