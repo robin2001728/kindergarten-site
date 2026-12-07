@@ -178,7 +178,7 @@ export function ProcessSection({ heading = '我们 怎么做', description = '�
             <Eyebrow tone="pink">入园流程</Eyebrow>
             <h2 id="process-title" className="display-title">{heading === '我们 怎么做' ? <>我们 <em className="accent-word">怎么做</em></> : heading}</h2>
             <p>{description}</p>
-            {photo ? <img src={photo} alt="家长参观园所环境" className="process-photo" /> : <GalleryStack placeholderLabels={['参观园所环境', '家长交流现场', '教室环境展示', '户外活动空间']} className="process-photo" />}
+            {photo ? <img src={photo} alt="家长参观园所环境" className="process-photo" /> : <PhotoPlaceholder label="家长参观园所环境" className="process-photo" />}
           </Appear>
           <Appear stagger className="step-list">
             {steps.map((step, index) => <article className="step-card" key={step.title}>
@@ -251,7 +251,7 @@ export function LifeSection({ heading = '在适合孩子 成长的地方', descr
   return (
     <section className="home-section life-section builder-section-root" aria-labelledby="life-title">
       <Container className="life-layout">
-        <Appear>{photo ? <img src={photo} alt="园内生活与活动环境" className="life-photo" /> : <GalleryStack placeholderLabels={['晨间活动', '区域探究', '户外运动', '午餐与午休']} className="life-photo" />}</Appear>
+        <Appear>{photo ? <img src={photo} alt="园内生活与活动环境" className="life-photo" /> : <PhotoPlaceholder label="园内生活与活动环境" className="life-photo" />}</Appear>
         <Appear className="life-copy life-action-container">
           <Eyebrow tone="pink">园内生活</Eyebrow>
           <h2 id="life-title" className="display-title">{heading === '在适合孩子 成长的地方' ? <>在适合孩子 <em className="accent-word">成长的地方</em></> : heading}</h2>
