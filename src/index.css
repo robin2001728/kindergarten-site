@@ -358,7 +358,14 @@ main .form-success, main [role="status"] { border-radius: 20px; }
 .class-arrow { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: #14261D; color: #FFFFFF; }
 .life-section { background: #F4F0E5; }
 .life-layout { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); align-items: center; gap: clamp(40px,7vw,94px); }
-.life-photo { min-height: 480px; border: 0; background: rgb(255 255 255 / 45%); }
+.life-photo {
+  width: 100%;
+  max-width: 520px;
+  margin-top: 16px;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 0;
+}
 .life-copy { display: flex; align-items: flex-start; flex-direction: column; gap: 20px; }
 .life-copy .display-title { max-width: 650px; }
 .life-tags { display: flex; flex-wrap: wrap; gap: 9px; }
@@ -602,7 +609,6 @@ main form fieldset { background: #C9E0F2; }
   .class-card small { font-size: 10px; }
   .class-arrow { width: 30px; height: 30px; }
   .life-layout { gap: 28px; }
-  .life-photo { min-height: 300px; }
   .life-copy { gap: 15px; }
   .life-copy > p { font-size: 14px; }
   .life-tags { gap: 7px; }

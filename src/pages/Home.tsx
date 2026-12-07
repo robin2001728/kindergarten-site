@@ -252,7 +252,7 @@ export function LifeSection({ heading = '在适合孩子 成长的地方', descr
   return (
     <section className="home-section life-section builder-section-root" aria-labelledby="life-title">
       <Container className="life-layout">
-        <Appear>{photo ? <img src={photo} alt="园内生活与活动环境" className="life-photo" /> : <PhotoPlaceholder label="园内生活与活动环境" className="life-photo" />}</Appear>
+        <Appear>{photo ? <img src={photo} alt="园内生活与活动环境" className="life-photo" /> : <CardStack placeholderLabels={['晨间活动', '区域探究', '户外运动', '午餐与午休']} ratio="4 / 3" offset={4} className="life-photo" />}</Appear>
         <Appear className="life-copy life-action-container">
           <Eyebrow tone="pink">园内生活</Eyebrow>
           <h2 id="life-title" className="display-title">{heading === '在适合孩子 成长的地方' ? <>在适合孩子 <em className="accent-word">成长的地方</em></> : heading}</h2>
