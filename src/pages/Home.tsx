@@ -77,7 +77,7 @@ export function HeroSection({
         <CurvedCarousel
           items={[
             { image: { src: '/kindergarten-site/uploads/carousel-1.png', alt: '园所照片' } },
-            { title: '孩子日常活动环境' },
+            { image: { src: '/kindergarten-site/uploads/carousel-2.png', alt: '园所照片二' } },
             { title: '户外活动空间' },
             { title: '特色活动现场' },
             { title: '教室环境' },
