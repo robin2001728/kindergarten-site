@@ -75,14 +75,7 @@ export function HeroSection({
       </Container>
       <div className="hero-carousel-wrap">
         <CurvedCarousel
-          items={[
-            { image: { src: '/kindergarten-site/uploads/carousel-1.png', alt: '园所照片' } },
-            { image: { src: '/kindergarten-site/uploads/carousel-2.png', alt: '园所照片二' } },
-            { title: '户外活动空间' },
-            { title: '特色活动现场' },
-            { title: '教室环境' },
-            { title: '师生互动' },
-          ]}
+          placeholderLabels={['园所环境一角', '孩子日常活动环境', '户外活动空间', '特色活动现场', '教室环境', '师生互动']}
           cardWidth={320}
           cardHeight={420}
           gap={28}
