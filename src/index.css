@@ -315,7 +315,7 @@ main .form-success, main [role="status"] { border-radius: 20px; }
 .process-layout { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px,6vw,78px); }
 .process-intro { display: flex; align-items: flex-start; flex-direction: column; gap: 16px; }
 .process-intro .display-title { font-size: clamp(46px,5.8vw,76px); }
-.process-photo { position: relative; z-index: 0; width: 100%; max-width: 480px; margin-top: clamp(120px,14vw,148px); }
+.process-photo { position: relative; z-index: 0; width: 100%; max-width: 480px; padding-top: calc((4 - 1) * 8%); box-sizing: border-box; margin-top: 16px; }
 .process-intro > .eyebrow, .process-intro > h2, .process-intro > p { position: relative; z-index: 1; }
 .step-list { display: grid; align-content: center; gap: 14px; }
 .step-card { display: flex; min-height: 126px; align-items: flex-start; gap: 18px; padding: 22px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 2px 12px rgb(0 0 0 / 6%); }
