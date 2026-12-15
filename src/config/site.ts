@@ -10,12 +10,12 @@ export const site = {
   district: '岳麓区',
 
   /** 详细地址，如"长沙市岳麓区某某路某某号" */
-  address: null as string | null,
+  address: '湖南省长沙市岳麓区岳麓西大道158号（长房·云时代小区内）',
   /** 招生咨询电话，纯数字或带区号，如 "0731xxxxxxxx" */
-  phone: null as string | null,
+  phone: '13341316394',
   email: null as string | null,
   /** 接待时间，如"周一至周五 8:30 至 17:30" */
-  receptionHours: null as string | null,
+  receptionHours: '上午 9:00—11:00，下午 14:30—16:00',
   /** ICP 备案号 */
   icp: null as string | null,
 
@@ -25,9 +25,9 @@ export const site = {
     /** 招生咨询老师微信二维码 */
     admissionsTeacher: null as string | null,
     /** 招生老师称呼，如"王老师" */
-    admissionsTeacherName: null as string | null,
+    admissionsTeacherName: '汪老师',
     /** 招生老师咨询时间 */
-    admissionsTeacherHours: null as string | null,
+    admissionsTeacherHours: '上午 9:00—11:00，下午 14:30—16:00',
   },
 
   /**

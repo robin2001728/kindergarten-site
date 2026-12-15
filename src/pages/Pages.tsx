@@ -423,13 +423,13 @@ const messageGroups: FieldGroup[] = [
 export function ContactPage() {
   const { phone, address } = useSiteValues()
   const rows = [
-    { icon: MapPin, label: '地址', node: <>{site.city}{site.district} <Fact value={address || null} label="详细地址" /></> },
+    { icon: MapPin, label: '地址', node: <Fact value={address} label="详细地址" /> },
     {
       icon: Phone,
       label: '电话',
       node: phone ? <a href={`tel:${phone}`} className="text-brand-800 underline underline-offset-2">{phone}</a> : <Fact value={null} label="咨询电话" />,
     },
-    { icon: EnvelopeSimple, label: '邮箱', node: <Fact value={site.email} label="邮箱" /> },
+    ...(site.email ? [{ icon: EnvelopeSimple, label: '邮箱', node: <span>{site.email}</span> }] : []),
     { icon: Clock, label: '接待时间', node: <Fact value={site.receptionHours} label="接待时间" /> },
   ]
   return (

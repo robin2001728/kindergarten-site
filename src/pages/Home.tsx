@@ -10,7 +10,7 @@ import {
   UsersFour,
 } from '@phosphor-icons/react'
 import { Link } from 'react-router'
-import { primaryCta } from '../config/site'
+import { primaryCta, site } from '../config/site'
 import { ButtonLink, Container, Placeholder } from '../components/ui'
 import { WaveDivider } from '../components/WaveDivider'
 import { useAppear } from '../hooks/useAppear'
@@ -128,10 +128,10 @@ export function CoursesSection({ heading = '探索 课程', healthDescription = 
 }
 
 const results = [
-  ['招生年龄、班级数与班额', '招生年龄范围与班级规模'],
-  ['师生比例与园区面积', '师资配置与园区数据'],
-  ['家长评价与评分', '家长真实反馈'],
-]
+  ['全园 17 班，在园 492 人', '班级规模'],
+  ['两教一保标准配置', '师生比例'],
+  [<Placeholder label="家长评价与评分" />, '家长真实反馈'],
+] as const
 
 export function BeliefSection({ heading = '通过用心陪伴，为每个孩子建立成长自信', photo = '' }: { heading?: string; photo?: string } = {}) {
   const formatBeliefHeading = (value: string) => {
@@ -152,7 +152,7 @@ export function BeliefSection({ heading = '通过用心陪伴，为每个孩子�
           <Appear className="belief-card">
             <p className="belief-card-eyebrow"><span>•</span> 家长信赖，成长有据</p>
             <div className="belief-stat-list">
-              {results.map(([metric, label]) => <div className="belief-stat" key={label}><strong><Placeholder label={metric} /></strong><span>{label}</span></div>)}
+              {results.map(([metric, label]) => <div className="belief-stat" key={label}><strong>{metric}</strong><span>{label}</span></div>)}
             </div>
           </Appear>
           <Appear delay={0.2}>{photo ? <img src={photo} alt="园所空间与日常环境" className="belief-photo" /> : <GalleryStack placeholderLabels={['园所空间一角', '园所日常环境', '户外活动空间', '特色活动现场']} className="belief-photo" />}</Appear>
@@ -165,7 +165,7 @@ export function BeliefSection({ heading = '通过用心陪伴，为每个孩子�
 
 const steps = [
   { title: '预约参观', text: '提交预约信息，招生老师会与您确认来园时间。', color: 'blue' },
-  { title: '面谈了解', text: '与老师交流孩子情况和家长关心的问题，具体安排待园所提供。', color: 'green' },
+  { title: '面谈了解', text: '与老师交流孩子情况和家长关心的问题。', color: 'green' },
   { title: '报名入园', text: '报名材料、审核及入园适应流程以当年招生通知为准。', color: 'pink' },
 ]
 const features = ['日常陪伴', '小组互动', '家园沟通', '户外探索']
@@ -287,10 +287,10 @@ export function ReviewsSection({ heading = '家长们 怎么说', description = 
 }
 
 const faqItems = [
-  { question: '园所招收多大年龄的孩子？', answer: '招生年龄范围与班级设置待园所提供。' },
+  { question: '园所招收多大年龄的孩子？', answer: '面向 1 岁 6 个月至 6 岁幼儿招生，设托班、小班、中班、大班。' },
   { question: '怎样预约参观？', answer: '可在线提交预约，具体时间由老师与您确认。' },
-  { question: '报名需要准备哪些资料？', answer: '报名资料清单待园所提供。' },
-  { question: '如何咨询课程和招生安排？', answer: '可通过电话、在线留言或二维码联系园所。' },
+  { question: '报名需要准备哪些资料？', answer: '入园体检报告、疫苗查验证明、1寸红底照片6张。' },
+  { question: '如何咨询课程和招生安排？', answer: `可通过电话 ${site.phone} 或微信二维码联系招生老师，接待时间：${site.receptionHours}。` },
 ]
 
 export function FaqSection({ heading = '家长关心的问题', description = '更多信息可以在参观时向老师了解。', items = faqItems }: { heading?: string; description?: string; items?: { question: string; answer: string }[] } = {}) {
@@ -300,14 +300,14 @@ export function FaqSection({ heading = '家长关心的问题', description = '�
     </Container></section>
 }
 
-export function AdmissionsSection({ heading = '带孩子来园 看一看', description = '预约来园参观，看看教室和活动空间，与老师当面交流。', ageRange = '招生年龄范围', classInfo = '班级名额', admissionsDate = '报名时间' }: { heading?: string; description?: string; ageRange?: string; classInfo?: string; admissionsDate?: string } = {}) {
+export function AdmissionsSection({ heading = '带孩子来园 看一看', description = '预约来园参观，看看教室和活动空间，与老师当面交流。', ageRange = '1岁6个月—6岁', classInfo = '全园 17 班', admissionsDate = '随时咨询登记' }: { heading?: string; description?: string; ageRange?: string; classInfo?: string; admissionsDate?: string } = {}) {
   return <section className="home-section admissions-cta builder-section-root" aria-labelledby="admissions-title">
     <div className="cta-color-field" aria-hidden><span /><span /><span /></div>
     <Container className="cta-content"><Appear>
-      <Eyebrow tone="white">招生入园 · 具体安排待园所提供</Eyebrow>
+      <Eyebrow tone="white">招生入园</Eyebrow>
       <h2 id="admissions-title">{heading === '带孩子来园 看一看' ? <>带孩子来园 <em className="accent-word">看一看</em></> : heading}</h2>
       <p>{description}</p>
-      <div className="cta-fact-chips">{[ageRange, classInfo, admissionsDate].map((label) => <span key={label}>{label}<Placeholder label={label} /></span>)}</div>
+      <div className="cta-fact-chips">{[ageRange, classInfo, admissionsDate].map((label) => <span key={label}>{label}</span>)}</div>
       <div className="hero-actions"><ButtonLink to={primaryCta.to}>{primaryCta.label}</ButtonLink><ButtonLink to="/admissions/apply" variant="secondary" className="cta-secondary">在线报名</ButtonLink></div>
     </Appear></Container>
     <WaveDivider topColor="#14261D" bottomColor="#14261D" className="cta-wave" />

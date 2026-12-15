@@ -74,11 +74,16 @@ function SiteFooter() {
   const year = new Date().getFullYear()
   return <footer className="site-footer">
     <Container className="footer-main">
-      <Reveal className="footer-brand-column"><Brand /><dl><div><dt>地址</dt><dd>{site.city}{site.district} <Fact value={site.address} label="详细地址" /></dd></div><div><dt>电话</dt><dd>{site.phone ? <a href={`tel:${site.phone}`}>{site.phone}</a> : <Fact value={null} label="咨询电话" />}</dd></div><div><dt>邮箱</dt><dd><Fact value={site.email} label="邮箱" /></dd></div><div><dt>接待时间</dt><dd><Fact value={site.receptionHours} label="接待时间" /></dd></div></dl></Reveal>
+      <Reveal className="footer-brand-column"><Brand /><dl>
+        <div><dt>地址</dt><dd><Fact value={site.address} label="详细地址" /></dd></div>
+        <div><dt>电话</dt><dd>{site.phone ? <a href={`tel:${site.phone}`}>{site.phone}</a> : <Fact value={null} label="咨询电话" />}</dd></div>
+        {site.email && <div><dt>邮箱</dt><dd>{site.email}</dd></div>}
+        <div><dt>接待时间</dt><dd><Fact value={site.receptionHours} label="接待时间" /></dd></div>
+      </dl></Reveal>
       <Reveal><nav className="footer-links" aria-label="页脚导航"><h2>Pages</h2><ul>{nav.map((item) => <li key={item.to}><Link to={item.to}>{item.label}</Link></li>)}<li><Link to="/admissions/visit">预约参观</Link></li><li><Link to="/admissions/apply">入园报名</Link></li></ul></nav></Reveal>
       <Reveal className="footer-follow"><h2>关注园所，获取最新动态</h2><p>公众号与招生咨询二维码</p><QrGroup className="footer-qrs" /><ButtonLink to={primaryCta.to}>{primaryCta.label} <ArrowRight size={17} aria-hidden /></ButtonLink></Reveal>
     </Container>
-    <Container className="footer-legal"><p>© {year} {site.name}</p><div className="footer-social" aria-label="社交媒体链接待园所提供"><span>•</span><span>•</span><span>•</span></div><div className="footer-legal-links"><Link to="/terms">使用条款</Link><Link to="/privacy">隐私政策</Link><span>{site.icp ?? 'ICP 备案号待园所提供'}</span></div></Container>
+    <Container className="footer-legal"><p>© {year} {site.name}</p><div className="footer-social" aria-label="社交媒体链接待园所提供"><span>•</span><span>•</span><span>•</span></div><div className="footer-legal-links"><Link to="/terms">使用条款</Link><Link to="/privacy">隐私政策</Link>{site.icp && <span>{site.icp}</span>}</div></Container>
     <div className="footer-bottom-wave" aria-hidden />
   </footer>
 }
